@@ -1,0 +1,413 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="100%" height="100%" role="img" aria-label="Heart-AI Autonomous Medical Scanner Drone projecting 3D Human Body and 3D Heart Hologram">
+  <defs>
+    <!-- Deep Aerospace / Medical Night Backdrop -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="50%" stop-color="#0A1628"/>
+      <stop offset="100%" stop-color="#040914"/>
+    </linearGradient>
+
+    <!-- Radial Stage Glow -->
+    <radialGradient id="stageGlow" cx="50%" cy="55%" r="48%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.20"/>
+      <stop offset="55%" stop-color="#0EA5E9" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Volumetric Drone Laser Cone -->
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.52"/>
+      <stop offset="45%" stop-color="#00F5D4" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.01"/>
+    </linearGradient>
+
+    <!-- 3D Human Wireframe Gradient -->
+    <linearGradient id="humanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- 3D Heart Crimson Facet Gradients -->
+    <linearGradient id="heartMain" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FF6B8B"/>
+      <stop offset="45%" stop-color="#FF1E56"/>
+      <stop offset="100%" stop-color="#880E2F"/>
+    </linearGradient>
+    <linearGradient id="heartFacetLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB3C6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FF2A5F" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="heartFacetDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9F1239" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#4C0519" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <!-- ECG Line Gradient -->
+    <linearGradient id="ecgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.2"/>
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#FF2A5F" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.2"/>
+    </linearGradient>
+
+    <!-- Grid Pattern -->
+    <pattern id="gridPat" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E3A5F" stroke-width="0.6" stroke-opacity="0.35"/>
+    </pattern>
+
+    <!-- Glow Filters -->
+    <filter id="cyanGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="heartGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <style>
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+      /* Drone Flight Loop: flies smoothly left-to-right and back across stage with tilt */
+      @keyframes droneFlight {
+        0%   { transform: translate(310px, 64px) rotate(5deg); }
+        25%  { transform: translate(600px, 46px) rotate(0deg); }
+        50%  { transform: translate(890px, 64px) rotate(-5deg); }
+        75%  { transform: translate(600px, 50px) rotate(0deg); }
+        100% { transform: translate(310px, 64px) rotate(5deg); }
+      }
+      @keyframes beamFollow {
+        0%   { transform: translateX(310px); opacity: 0.45; }
+        25%  { transform: translateX(600px); opacity: 0.92; }
+        50%  { transform: translateX(890px); opacity: 0.45; }
+        75%  { transform: translateX(600px); opacity: 0.92; }
+        100% { transform: translateX(310px); opacity: 0.45; }
+      }
+      @keyframes rotorSpin {
+        0%   { transform: scaleX(1); opacity: 0.9; }
+        50%  { transform: scaleX(0.22); opacity: 0.45; }
+        100% { transform: scaleX(1); opacity: 0.9; }
+      }
+      @keyframes strobeRed {
+        0%, 60%, 100% { opacity: 0.25; }
+        15%, 30%      { opacity: 1; }
+      }
+      @keyframes strobeGreen {
+        0%, 40%, 100% { opacity: 0.25; }
+        55%, 70%      { opacity: 1; }
+      }
+
+      /* 3D Human Materialize and Scan Ring */
+      @keyframes humanReveal {
+        0%, 100% { opacity: 0.58; filter: drop-shadow(0 0 4px rgba(0,229,255,0.35)); }
+        25%, 75% { opacity: 0.98; filter: drop-shadow(0 0 11px rgba(0,229,255,0.7)); }
+        50%      { opacity: 0.62; filter: drop-shadow(0 0 4px rgba(0,229,255,0.35)); }
+      }
+      @keyframes scanSlice {
+        0%   { transform: translateY(112px); opacity: 0.15; }
+        25%  { transform: translateY(215px); opacity: 0.95; }
+        50%  { transform: translateY(365px); opacity: 0.25; }
+        75%  { transform: translateY(215px); opacity: 0.95; }
+        100% { transform: translateY(112px); opacity: 0.15; }
+      }
+
+      /* 3D Heart Lub-Dub Pulse + Emerge Glow */
+      @keyframes heartBeat {
+        0%   { transform: scale(1.00); }
+        12%  { transform: scale(1.13); }
+        22%  { transform: scale(1.03); }
+        32%  { transform: scale(1.17); }
+        46%  { transform: scale(1.00); }
+        100% { transform: scale(1.00); }
+      }
+      @keyframes heartReveal {
+        0%, 100% { opacity: 0.80; }
+        25%, 75% { opacity: 1.00; }
+        50%      { opacity: 0.82; }
+      }
+      @keyframes pulseRing {
+        0%   { transform: scale(0.55); opacity: 0.85; stroke-width: 2.2; }
+        100% { transform: scale(2.15); opacity: 0.0; stroke-width: 0.4; }
+      }
+      @keyframes ecgTrace {
+        0%   { stroke-dashoffset: 680; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes holoRotate {
+        0%   { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: 180; }
+      }
+
+      .drone-grp { animation: droneFlight 8s ease-in-out infinite; }
+      .beam-grp  { animation: beamFollow 8s ease-in-out infinite; }
+      .rotor     { transform-box: fill-box; transform-origin: center; animation: rotorSpin 0.14s linear infinite; }
+      .led-red   { animation: strobeRed 1.4s ease-in-out infinite; }
+      .led-green { animation: strobeGreen 1.4s ease-in-out infinite; }
+      .human-3d  { animation: humanReveal 8s ease-in-out infinite; }
+      .scan-ring { animation: scanSlice 8s ease-in-out infinite; }
+      .heart-3d  { transform-box: fill-box; transform-origin: center; animation: heartBeat 1.25s ease-in-out infinite; }
+      .heart-vis { animation: heartReveal 8s ease-in-out infinite; }
+      .p-ring-1  { transform-box: fill-box; transform-origin: center; animation: pulseRing 1.25s ease-out infinite; }
+      .p-ring-2  { transform-box: fill-box; transform-origin: center; animation: pulseRing 1.25s ease-out 0.35s infinite; }
+      .ecg-anim  { stroke-dasharray: 680; animation: ecgTrace 3.2s linear infinite; }
+      .holo-dash { stroke-dasharray: 12 8; animation: holoRotate 6s linear infinite; }
+    </style>
+  </defs>
+
+  <!-- Background & Coordinate Grid -->
+  <rect width="1200" height="460" fill="url(#bgGrad)" rx="14"/>
+  <rect width="1200" height="460" fill="url(#gridPat)" rx="14"/>
+  <rect width="1200" height="460" fill="url(#stageGlow)" rx="14"/>
+  <rect x="1.5" y="1.5" width="1197" height="457" rx="13" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+
+  <!-- Top Header Telemetry Strip -->
+  <g opacity="0.92">
+    <rect x="24" y="16" width="1152" height="28" rx="6" fill="#0B162B" fill-opacity="0.72" stroke="#1E3A5F" stroke-width="1"/>
+    <circle cx="42" cy="30" r="4.5" fill="#10B981"/>
+    <text x="56" y="34" fill="#E2E8F0" font-size="11.5" font-weight="700" letter-spacing="1.5" class="mono">HEART-AI // AUTONOMOUS 3D CARDIOVASCULAR SCANNER</text>
+    <text x="1158" y="34" text-anchor="end" fill="#38BDF8" font-size="11" letter-spacing="1" class="mono">DUAL-TRACK ML + XAI · ZERO LEAKAGE</text>
+  </g>
+
+  <!-- Holographic 3D Projection Pedestal (Floor at cx=600, cy=400) -->
+  <g transform="translate(600, 400)">
+    <ellipse cx="0" cy="0" rx="195" ry="30" fill="#00E5FF" fill-opacity="0.06" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="1.2"/>
+    <ellipse cx="0" cy="0" rx="150" ry="22" fill="none" stroke="#38BDF8" stroke-width="1.5" class="holo-dash"/>
+    <ellipse cx="0" cy="0" rx="102" ry="15" fill="#0EA5E9" fill-opacity="0.10" stroke="#7DD3FC" stroke-opacity="0.6" stroke-width="1.2"/>
+    <ellipse cx="0" cy="0" rx="55" ry="8" fill="#00F5D4" fill-opacity="0.18" stroke="#00F5D4" stroke-width="1"/>
+    <!-- Vertical Holo Projector Rays -->
+    <line x1="-130" y1="-4" x2="-78" y2="-280" stroke="#00E5FF" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 6"/>
+    <line x1="130" y1="-4" x2="78" y2="-280" stroke="#00E5FF" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 6"/>
+  </g>
+
+  <!-- Volumetric Laser Scan Beam Following Drone -->
+  <g class="beam-grp" filter="url(#cyanGlow)">
+    <polygon points="-8,82 8,82 148,400 -148,400" fill="url(#beamGrad)"/>
+    <line x1="0" y1="82" x2="-115" y2="400" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="0.9"/>
+    <line x1="0" y1="82" x2="115" y2="400" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="0.9"/>
+    <line x1="0" y1="82" x2="0" y2="400" stroke="#7DD3FC" stroke-opacity="0.22" stroke-width="0.8" stroke-dasharray="5 5"/>
+  </g>
+
+  <!-- 3D Holographic Human Body Wireframe (CenterStage cx=600) -->
+  <g class="human-3d" filter="url(#cyanGlow)">
+    <!-- Outer Human Silhouette Outline -->
+    <path d="M 600 96
+             C 618 96, 628 110, 626 128
+             C 625 142, 616 150, 613 156
+             L 614 166
+             C 634 170, 668 178, 678 196
+             L 694 276
+             C 696 286, 686 290, 680 280
+             L 664 214
+             L 656 266
+             L 648 320
+             L 656 392
+             L 626 392
+             L 616 332
+             L 600 326
+             L 584 332
+             L 574 392
+             L 544 392
+             L 552 320
+             L 544 266
+             L 536 214
+             L 520 280
+             C 514 290, 504 286, 506 276
+             L 522 196
+             C 532 178, 566 170, 586 166
+             L 587 156
+             C 584 150, 575 142, 574 128
+             C 572 110, 582 96, 600 96 Z"
+          fill="#0EA5E9" fill-opacity="0.08" stroke="url(#humanGrad)" stroke-width="1.7"/>
+
+    <!-- 3D Wireframe Latitude Ellipses (Head, Neck, Chest, Ribcage, Waist, Pelvis, Thighs) -->
+    <ellipse cx="600" cy="116" rx="22" ry="6" fill="none" stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="0.9"/>
+    <ellipse cx="600" cy="134" rx="21" ry="5.5" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="0.9"/>
+    <ellipse cx="600" cy="162" rx="15" ry="4" fill="none" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="0.9"/>
+    <ellipse cx="600" cy="188" rx="64" ry="13" fill="none" stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="1"/>
+    <ellipse cx="600" cy="214" rx="58" ry="12" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1"/>
+    <ellipse cx="600" cy="240" rx="52" ry="11" fill="none" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="0.9"/>
+    <ellipse cx="600" cy="268" rx="46" ry="10" fill="none" stroke="#0EA5E9" stroke-opacity="0.5" stroke-width="0.9"/>
+    <ellipse cx="600" cy="298" rx="49" ry="11" fill="none" stroke="#0EA5E9" stroke-opacity="0.45" stroke-width="0.9"/>
+    <ellipse cx="600" cy="326" rx="46" ry="10" fill="none" stroke="#0284C7" stroke-opacity="0.45" stroke-width="0.9"/>
+
+    <!-- 3D Ribcage & Spine Meridian Wireframes -->
+    <path d="M 600 96 L 600 326" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <path d="M 580 168 C 562 205, 560 250, 572 325" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="0.9"/>
+    <path d="M 620 168 C 638 205, 640 250, 628 325" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="0.9"/>
+    <path d="M 560 176 C 544 212, 545 256, 556 322" fill="none" stroke="#0EA5E9" stroke-opacity="0.4" stroke-width="0.8"/>
+    <path d="M 640 176 C 656 212, 655 256, 644 322" fill="none" stroke="#0EA5E9" stroke-opacity="0.4" stroke-width="0.8"/>
+
+    <!-- Anatomical Rib Arcs -->
+    <path d="M 564 198 Q 600 208 636 198" fill="none" stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="0.9"/>
+    <path d="M 559 214 Q 600 225 641 214" fill="none" stroke="#7DD3FC" stroke-opacity="0.5" stroke-width="0.9"/>
+    <path d="M 561 230 Q 600 241 639 230" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="0.9"/>
+    <path d="M 565 246 Q 600 256 635 246" fill="none" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="0.9"/>
+
+    <!-- Holographic Joint & Sensor Nodes -->
+    <circle cx="600" cy="122" r="2.5" fill="#7DD3FC"/>
+    <circle cx="534" cy="196" r="2.8" fill="#00F5D4"/>
+    <circle cx="666" cy="196" r="2.8" fill="#00F5D4"/>
+    <circle cx="513" cy="276" r="2.3" fill="#38BDF8"/>
+    <circle cx="687" cy="276" r="2.3" fill="#38BDF8"/>
+    <circle cx="566" cy="326" r="2.5" fill="#38BDF8"/>
+    <circle cx="634" cy="326" r="2.5" fill="#38BDF8"/>
+  </g>
+
+  <!-- Sweeping 3D Hologram Scan Ring -->
+  <g class="scan-ring" filter="url(#cyanGlow)">
+    <ellipse cx="600" cy="0" rx="76" ry="12" fill="none" stroke="#00F5D4" stroke-width="2.2"/>
+    <ellipse cx="600" cy="0" rx="64" ry="9" fill="#00F5D4" fill-opacity="0.14"/>
+  </g>
+
+  <!-- Glowing 3D Faceted Anatomical Heart Inside Thorax (cx=608, cy=218) -->
+  <g class="heart-vis" transform="translate(608, 218)">
+    <!-- Expanding Cardiac Pulse Rings -->
+    <circle cx="0" cy="0" r="28" fill="none" stroke="#FF2A5F" class="p-ring-1"/>
+    <circle cx="0" cy="0" r="28" fill="none" stroke="#FF6B8B" class="p-ring-2"/>
+
+    <g class="heart-3d" filter="url(#heartGlow)">
+      <!-- Superior Vena Cava & Aortic Arch Vessels -->
+      <path d="M -9 -22 L -11 -35 C -11 -38, -5 -38, -5 -35 L -4 -22 Z" fill="#38BDF8" fill-opacity="0.75" stroke="#BAE6FD" stroke-width="0.7"/>
+      <path d="M -2 -23 C -2 -36, 12 -40, 17 -28 C 19 -23, 14 -18, 10 -20 C 9 -26, 4 -29, 3 -22 Z" fill="#FF3D68" stroke="#FFB3C6" stroke-width="0.9"/>
+      <path d="M 4 -35 L 4 -40 M 9 -36 L 10 -41 M 14 -33 L 17 -38" stroke="#FF8FA3" stroke-width="1.3" stroke-linecap="round"/>
+
+      <!-- Main 3D Sculpted Heart Body -->
+      <path d="M 0 -17
+               C -12 -28, -31 -22, -31 -4
+               C -31 12, -16 24, 3 34
+               C 21 24, 31 11, 29 -6
+               C 28 -21, 12 -27, 0 -17 Z"
+            fill="url(#heartMain)" stroke="#FFC2D1" stroke-width="1.2"/>
+
+      <!-- Low-Poly 3D Facets (Depth & Lighting) -->
+      <polygon points="0,-17 -16,-20 -26,-5 -4,-2" fill="url(#heartFacetLight)"/>
+      <polygon points="-26,-5 -4,-2 -10,18 -23,11" fill="url(#heartFacetLight)" opacity="0.65"/>
+      <polygon points="0,-17 15,-20 26,-6 4,2" fill="url(#heartFacetDark)" opacity="0.55"/>
+      <polygon points="4,2 26,-6 21,14 3,34 -10,18" fill="url(#heartFacetDark)" opacity="0.75"/>
+      <polygon points="-4,-2 4,2 -10,18" fill="#FFE5EC" opacity="0.32"/>
+
+      <!-- 3D Wireframe Edge Overlay -->
+      <path d="M -16 -20 L -4 -2 L 15 -20 M -26 -5 L -4 -2 L 26 -6 M -4 -2 L -10 18 L 3 34 L 21 14 L 4 2"
+            fill="none" stroke="#FFE5EC" stroke-opacity="0.55" stroke-width="0.75"/>
+
+      <!-- Glowing Coronary Artery Branches -->
+      <path d="M 1 -14 C 2 -4, -1 6, -4 20 M 0 -4 C -8 1, -15 7, -19 13 M 1 3 C 9 7, 15 12, 18 19"
+            fill="none" stroke="#FFF0F3" stroke-width="1.2" stroke-linecap="round" opacity="0.9"/>
+
+      <!-- 3D Highlight Specular Dot -->
+      <ellipse cx="-14" cy="-10" rx="4" ry="2.5" transform="rotate(-28 -14 -10)" fill="#FFFFFF" opacity="0.65"/>
+    </g>
+  </g>
+
+  <!-- Autonomous Medical Scanner Drone (Quadcopter + Optical Gimbal) -->
+  <g class="drone-grp" filter="url(#cyanGlow)">
+    <!-- Drone Shadow / Aura -->
+    <ellipse cx="0" cy="4" rx="44" ry="7" fill="#00E5FF" fill-opacity="0.14"/>
+
+    <!-- Left & Right Carbon Arms -->
+    <line x1="-48" y1="-4" x2="48" y2="-4" stroke="#94A3B8" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="-36" y1="3" x2="36" y2="3" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Landing Skids -->
+    <path d="M -20 6 L -25 18 L -12 18 M 20 6 L 25 18 L 12 18" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Central Fuselage Pod -->
+    <path d="M -22 -8 C -16 -16, 16 -16, 22 -8 L 26 2 C 20 8, -20 8, -26 2 Z"
+          fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
+    <rect x="-12" y="-11" width="24" height="5" rx="2.5" fill="#00E5FF" opacity="0.85"/>
+
+    <!-- Optical Hologram Emitter Gimbal Beneath Drone -->
+    <circle cx="0" cy="11" r="6.5" fill="#082F49" stroke="#00F5D4" stroke-width="1.5"/>
+    <circle cx="0" cy="11" r="3" fill="#00F5D4"/>
+
+    <!-- 4 Rotor Hubs & Spinning Blades -->
+    <!-- Outer Left -->
+    <rect x="-52" y="-10" width="8" height="7" rx="2" fill="#1E293B" stroke="#7DD3FC" stroke-width="1"/>
+    <ellipse cx="-48" cy="-12" rx="22" ry="3.2" fill="#38BDF8" fill-opacity="0.7" class="rotor"/>
+    <!-- Inner Left -->
+    <rect x="-32" y="-8" width="6" height="5" rx="1.5" fill="#1E293B" stroke="#7DD3FC" stroke-width="0.9"/>
+    <ellipse cx="-29" cy="-10" rx="16" ry="2.6" fill="#00F5D4" fill-opacity="0.6" class="rotor"/>
+    <!-- Inner Right -->
+    <rect x="26" y="-8" width="6" height="5" rx="1.5" fill="#1E293B" stroke="#7DD3FC" stroke-width="0.9"/>
+    <ellipse cx="29" cy="-10" rx="16" ry="2.6" fill="#00F5D4" fill-opacity="0.6" class="rotor"/>
+    <!-- Outer Right -->
+    <rect x="44" y="-10" width="8" height="7" rx="2" fill="#1E293B" stroke="#7DD3FC" stroke-width="1"/>
+    <ellipse cx="48" cy="-12" rx="22" ry="3.2" fill="#38BDF8" fill-opacity="0.7" class="rotor"/>
+
+    <!-- Aviation Strobe LEDs -->
+    <circle cx="-48" cy="0" r="3" fill="#FF2A5F" class="led-red"/>
+    <circle cx="48" cy="0" r="3" fill="#10B981" class="led-green"/>
+  </g>
+
+  <!-- Left HUD Card: Track 1 CAD -->
+  <g transform="translate(28, 128)">
+    <rect x="0" y="0" width="286" height="176" rx="10" fill="#09152B" fill-opacity="0.82" stroke="#1E40AF" stroke-width="1.2"/>
+    <rect x="0" y="0" width="286" height="28" rx="10" fill="#0F2347"/>
+    <rect x="0" y="16" width="286" height="12" fill="#0F2347"/>
+    <circle cx="16" cy="14" r="4" fill="#38BDF8"/>
+    <text x="28" y="18" fill="#7DD3FC" font-size="11" font-weight="700" letter-spacing="0.8" class="mono">TRACK 1 // CLINICAL CAD</text>
+
+    <text x="16" y="52" fill="#F8FAFC" font-size="13.5" font-weight="700" class="sans">Sàng lọc Động mạch vành</text>
+    <text x="16" y="72" fill="#94A3B8" font-size="11" class="sans">UCI (920) · Kaggle (70k) · SHAP XAI</text>
+
+    <line x1="16" y1="86" x2="270" y2="86" stroke="#1E3A5F" stroke-width="1"/>
+
+    <text x="16" y="108" fill="#94A3B8" font-size="11" class="mono">Recall (t*=0.41)</text>
+    <text x="270" y="108" text-anchor="end" fill="#10B981" font-size="13" font-weight="700" class="mono">94.74%</text>
+
+    <text x="16" y="130" fill="#94A3B8" font-size="11" class="mono">ROC-AUC / PR-AUC</text>
+    <text x="270" y="130" text-anchor="end" fill="#38BDF8" font-size="12" font-weight="700" class="mono">0.903 / 0.907</text>
+
+    <text x="16" y="152" fill="#94A3B8" font-size="11" class="mono">CAD Grades / Lazy vs Eager</text>
+    <text x="270" y="152" text-anchor="end" fill="#FBBF24" font-size="11.5" font-weight="700" class="mono">Độ 0..4 · 356x</text>
+  </g>
+
+  <!-- Right HUD Card: Track 2 PTB-XL ECG -->
+  <g transform="translate(886, 128)">
+    <rect x="0" y="0" width="286" height="176" rx="10" fill="#09152B" fill-opacity="0.82" stroke="#881337" stroke-width="1.2"/>
+    <rect x="0" y="0" width="286" height="28" rx="10" fill="#2A0F24"/>
+    <rect x="0" y="16" width="286" height="12" fill="#2A0F24"/>
+    <circle cx="16" cy="14" r="4" fill="#FF2A5F"/>
+    <text x="28" y="18" fill="#FDA4AF" font-size="11" font-weight="700" letter-spacing="0.8" class="mono">TRACK 2 // 12-LEAD ECG</text>
+
+    <text x="16" y="52" fill="#F8FAFC" font-size="13.5" font-weight="700" class="sans">Chẩn đoán 5 Bệnh Tim Mạch</text>
+    <text x="16" y="72" fill="#94A3B8" font-size="11" class="sans">PhysioNet PTB-XL 100Hz · 194D FFT</text>
+
+    <line x1="16" y1="86" x2="270" y2="86" stroke="#4C0519" stroke-width="1"/>
+
+    <text x="16" y="108" fill="#94A3B8" font-size="11" class="mono">Best Macro-F1</text>
+    <text x="270" y="108" text-anchor="end" fill="#FB7185" font-size="13" font-weight="700" class="mono">0.6260 (LGBM)</text>
+
+    <text x="16" y="130" fill="#94A3B8" font-size="11" class="mono">OvR Macro ROC-AUC</text>
+    <text x="270" y="130" text-anchor="end" fill="#38BDF8" font-size="12" font-weight="700" class="mono">0.8676 (XGB)</text>
+
+    <text x="16" y="152" fill="#94A3B8" font-size="11" class="mono">Patient Overlap (Fold 10)</text>
+    <text x="270" y="152" text-anchor="end" fill="#10B981" font-size="12" font-weight="700" class="mono">0 (Disjoint)</text>
+  </g>
+
+  <!-- Connector Callout Lines from HUDs to 3D Heart & Human -->
+  <polyline points="314,218 440,218 532,218" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="532" cy="218" r="3" fill="#38BDF8"/>
+  <polyline points="886,218 740,218 640,218" fill="none" stroke="#FF2A5F" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="640" cy="218" r="3.5" fill="#FF2A5F"/>
+
+  <!-- Bottom Live Synchronized ECG Waveform Strip -->
+  <g transform="translate(0, 412)">
+    <line x1="24" y1="22" x2="1176" y2="22" stroke="#1E3A5F" stroke-width="0.8"/>
+    <path d="M 24 22 L 130 22 L 140 17 L 148 22 L 156 26 L 164 -2 L 172 34 L 180 22 L 194 14 L 208 22
+             L 320 22 L 330 17 L 338 22 L 346 26 L 354 -2 L 362 34 L 370 22 L 384 14 L 398 22
+             L 510 22 L 520 17 L 528 22 L 536 26 L 544 -2 L 552 34 L 560 22 L 574 14 L 588 22
+             L 700 22 L 710 17 L 718 22 L 726 26 L 734 -2 L 742 34 L 750 22 L 764 14 L 778 22
+             L 890 22 L 900 17 L 908 22 L 916 26 L 924 -2 L 932 34 L 940 22 L 954 14 L 968 22
+             L 1080 22 L 1090 17 L 1098 22 L 1106 26 L 1114 -2 L 1122 34 L 1130 22 L 1144 14 L 1176 22"
+          fill="none" stroke="url(#ecgGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ecg-anim"/>
+  </g>
+</svg>

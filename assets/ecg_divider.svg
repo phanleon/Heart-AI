@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 32" width="100%" height="32" role="img" aria-label="ECG Pulse Divider">
+  <defs>
+    <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.05"/>
+      <stop offset="30%" stop-color="#38BDF8" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#FF2A5F" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.05"/>
+    </linearGradient>
+    <style>
+      @keyframes pulseMove {
+        0%   { stroke-dashoffset: 480; }
+        100% { stroke-dashoffset: 0; }
+      }
+      .div-line {
+        stroke-dasharray: 480;
+        animation: pulseMove 4s linear infinite;
+      }
+    </style>
+  </defs>
+  <line x1="0" y1="16" x2="1200" y2="16" stroke="#1E3A5F" stroke-opacity="0.25" stroke-width="1"/>
+  <path d="M 0 16 L 540 16 L 552 12 L 560 16 L 568 21 L 576 3 L 584 29 L 592 16 L 606 10 L 620 16 L 1200 16"
+        fill="none" stroke="url(#divGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="div-line"/>
+</svg>
