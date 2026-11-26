@@ -1,0 +1,24 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE & agent config
+.agents/
+.claude/
+.vscode/
+.idea/
+
+# MLflow local tracking DB
+artifacts/mlflow.db
+mlruns/
+
+# Bulk raw ECG waveforms (~4,644 files, auto-downloaded on demand by src/ptbxl_pipeline.py)
+data/raw/ptbxl/records100/
+
+# Empty scratch files
+AUDIT_REPORT.md

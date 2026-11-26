@@ -1,0 +1,4663 @@
+{
+  "audit_report": {
+    "raw_total_records": 21799,
+    "single_superclass_records_total": 16307,
+    "multi_superclass_excluded_records": 5068,
+    "no_diagnostic_superclass_excluded_records": 424,
+    "full_single_superclass_distribution": {
+      "NORM": 9097,
+      "MI": 2548,
+      "STTC": 2387,
+      "CD": 1729,
+      "HYP": 546
+    },
+    "extracted_cohort_total": 2322,
+    "num_extracted_features": 194,
+    "splits": {
+      "train_folds_1_8": 1600,
+      "val_fold_9": 364,
+      "test_fold_10": 358
+    },
+    "class_distribution_by_split": {
+      "train": {
+        "NORM": 320,
+        "MI": 320,
+        "STTC": 320,
+        "CD": 320,
+        "HYP": 320
+      },
+      "val": {
+        "NORM": 75,
+        "MI": 75,
+        "STTC": 75,
+        "CD": 75,
+        "HYP": 64
+      },
+      "test": {
+        "NORM": 75,
+        "MI": 75,
+        "STTC": 75,
+        "CD": 75,
+        "HYP": 58
+      }
+    },
+    "patient_overlap_check": {
+      "train_val_overlap": 0,
+      "train_test_overlap": 0,
+      "val_test_overlap": 0
+    }
+  },
+  "dimensionality_reduction": {
+    "input_dim_D": 194,
+    "pca_k_95": 58,
+    "pca_k_99": 99,
+    "lda_n_components": 4,
+    "lda_explained_variance_ratio": [
+      0.4581,
+      0.2717,
+      0.1554,
+      0.1148
+    ],
+    "truncated_svd": [
+      {
+        "k": 10,
+        "explained_variance_sum": 0.6321,
+        "frobenius_error": 337.9155,
+        "relative_frobenius_error": 0.6065
+      },
+      {
+        "k": 25,
+        "explained_variance_sum": 0.8355,
+        "frobenius_error": 225.9729,
+        "relative_frobenius_error": 0.4056
+      },
+      {
+        "k": 50,
+        "explained_variance_sum": 0.9359,
+        "frobenius_error": 141.0071,
+        "relative_frobenius_error": 0.2531
+      },
+      {
+        "k": 58,
+        "explained_variance_sum": 0.9515,
+        "frobenius_error": 122.6919,
+        "relative_frobenius_error": 0.2202
+      },
+      {
+        "k": 99,
+        "explained_variance_sum": 0.99,
+        "frobenius_error": 55.6189,
+        "relative_frobenius_error": 0.0998
+      }
+    ]
+  },
+  "scratch_softmax_verification": {
+    "initial_loss": 1.06649,
+    "final_loss": 0.78965,
+    "converged": true
+  },
+  "best_ptbxl_model": {
+    "model_family": "LightGBM",
+    "representation": "raw_scaled",
+    "val_metrics": {
+      "confusion_matrix_5x5": [
+        [
+          48,
+          8,
+          11,
+          2,
+          6
+        ],
+        [
+          15,
+          26,
+          16,
+          14,
+          4
+        ],
+        [
+          11,
+          9,
+          47,
+          3,
+          5
+        ],
+        [
+          9,
+          4,
+          5,
+          52,
+          5
+        ],
+        [
+          7,
+          4,
+          5,
+          1,
+          47
+        ]
+      ],
+      "class_names": [
+        "NORM",
+        "MI",
+        "STTC",
+        "CD",
+        "HYP"
+      ],
+      "accuracy": 0.6044,
+      "precision_micro": 0.6044,
+      "recall_micro": 0.6044,
+      "f1_micro": 0.6044,
+      "precision_macro": 0.6053,
+      "recall_macro": 0.6082,
+      "f1_macro": 0.6022,
+      "roc_auc_ovr_macro": 0.8733,
+      "per_class": {
+        "NORM": {
+          "precision": 0.5333,
+          "recall": 0.64,
+          "f1": 0.5818,
+          "support": 75
+        },
+        "MI": {
+          "precision": 0.5098,
+          "recall": 0.3467,
+          "f1": 0.4127,
+          "support": 75
+        },
+        "STTC": {
+          "precision": 0.5595,
+          "recall": 0.6267,
+          "f1": 0.5912,
+          "support": 75
+        },
+        "CD": {
+          "precision": 0.7222,
+          "recall": 0.6933,
+          "f1": 0.7075,
+          "support": 75
+        },
+        "HYP": {
+          "precision": 0.7015,
+          "recall": 0.7344,
+          "f1": 0.7176,
+          "support": 64
+        }
+      },
+      "fit_time_sec": 5.0383,
+      "predict_time_ms": 32.7583
+    },
+    "test_metrics": {
+      "confusion_matrix_5x5": [
+        [
+          49,
+          8,
+          6,
+          1,
+          11
+        ],
+        [
+          10,
+          37,
+          12,
+          12,
+          4
+        ],
+        [
+          8,
+          9,
+          46,
+          3,
+          9
+        ],
+        [
+          10,
+          6,
+          6,
+          49,
+          4
+        ],
+        [
+          6,
+          2,
+          4,
+          3,
+          43
+        ]
+      ],
+      "class_names": [
+        "NORM",
+        "MI",
+        "STTC",
+        "CD",
+        "HYP"
+      ],
+      "accuracy": 0.6257,
+      "precision_micro": 0.6257,
+      "recall_micro": 0.6257,
+      "f1_micro": 0.6257,
+      "precision_macro": 0.627,
+      "recall_macro": 0.6309,
+      "f1_macro": 0.626,
+      "roc_auc_ovr_macro": 0.865,
+      "per_class": {
+        "NORM": {
+          "precision": 0.5904,
+          "recall": 0.6533,
+          "f1": 0.6203,
+          "support": 75
+        },
+        "MI": {
+          "precision": 0.5968,
+          "recall": 0.4933,
+          "f1": 0.5401,
+          "support": 75
+        },
+        "STTC": {
+          "precision": 0.6216,
+          "recall": 0.6133,
+          "f1": 0.6174,
+          "support": 75
+        },
+        "CD": {
+          "precision": 0.7206,
+          "recall": 0.6533,
+          "f1": 0.6853,
+          "support": 75
+        },
+        "HYP": {
+          "precision": 0.6056,
+          "recall": 0.7414,
+          "f1": 0.6667,
+          "support": 58
+        }
+      },
+      "fit_time_sec": 5.0383,
+      "predict_time_ms": 32.7583
+    }
+  },
+  "top_shap_features": [
+    {
+      "feature": "lead_V4_fft_low_05_5hz",
+      "mean_abs_shap": 0.17133
+    },
+    {
+      "feature": "lead_V1_fft_low_05_5hz",
+      "mean_abs_shap": 0.16017
+    },
+    {
+      "feature": "demo_age",
+      "mean_abs_shap": 0.15048
+    },
+    {
+      "feature": "lead_AVR_max",
+      "mean_abs_shap": 0.13337
+    },
+    {
+      "feature": "lead_V5_max",
+      "mean_abs_shap": 0.1259
+    },
+    {
+      "feature": "lead_AVR_skew",
+      "mean_abs_shap": 0.11691
+    },
+    {
+      "feature": "lead_V1_min",
+      "mean_abs_shap": 0.09474
+    },
+    {
+      "feature": "lead_AVR_median",
+      "mean_abs_shap": 0.09199
+    },
+    {
+      "feature": "lead_V3_median",
+      "mean_abs_shap": 0.08461
+    },
+    {
+      "feature": "lead_V2_min",
+      "mean_abs_shap": 0.08288
+    },
+    {
+      "feature": "lead_V5_fft_mid_5_15hz",
+      "mean_abs_shap": 0.07992
+    },
+    {
+      "feature": "lead_AVR_mad",
+      "mean_abs_shap": 0.07789
+    },
+    {
+      "feature": "lead_V2_skew",
+      "mean_abs_shap": 0.07564
+    },
+    {
+      "feature": "lead_V3_fft_high_15_40hz",
+      "mean_abs_shap": 0.07107
+    },
+    {
+      "feature": "lead_II_skew",
+      "mean_abs_shap": 0.0684
+    }
+  ],
+  "benchmark_matrix": [
+    {
+      "model_family": "SoftmaxRegressionScratch",
+      "representation": "raw_scaled",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            46,
+            3,
+            13,
+            7,
+            6
+          ],
+          [
+            16,
+            26,
+            19,
+            8,
+            6
+          ],
+          [
+            9,
+            6,
+            54,
+            2,
+            4
+          ],
+          [
+            9,
+            7,
+            7,
+            45,
+            7
+          ],
+          [
+            5,
+            3,
+            7,
+            1,
+            48
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.6016,
+        "precision_micro": 0.6016,
+        "recall_micro": 0.6016,
+        "f1_micro": 0.6016,
+        "precision_macro": 0.6099,
+        "recall_macro": 0.606,
+        "f1_macro": 0.5978,
+        "roc_auc_ovr_macro": 0.8268,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5412,
+            "recall": 0.6133,
+            "f1": 0.575,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5778,
+            "recall": 0.3467,
+            "f1": 0.4333,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.54,
+            "recall": 0.72,
+            "f1": 0.6171,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7143,
+            "recall": 0.6,
+            "f1": 0.6522,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6761,
+            "recall": 0.75,
+            "f1": 0.7111,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 1.2042,
+        "predict_time_ms": 1.609
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            44,
+            6,
+            10,
+            3,
+            12
+          ],
+          [
+            10,
+            35,
+            14,
+            10,
+            6
+          ],
+          [
+            8,
+            9,
+            48,
+            1,
+            9
+          ],
+          [
+            7,
+            7,
+            9,
+            47,
+            5
+          ],
+          [
+            5,
+            1,
+            9,
+            2,
+            41
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.6006,
+        "precision_micro": 0.6006,
+        "recall_micro": 0.6006,
+        "f1_micro": 0.6006,
+        "precision_macro": 0.6078,
+        "recall_macro": 0.6054,
+        "f1_macro": 0.6012,
+        "roc_auc_ovr_macro": 0.8545,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5946,
+            "recall": 0.5867,
+            "f1": 0.5906,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.6034,
+            "recall": 0.4667,
+            "f1": 0.5263,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5333,
+            "recall": 0.64,
+            "f1": 0.5818,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.746,
+            "recall": 0.6267,
+            "f1": 0.6812,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5616,
+            "recall": 0.7069,
+            "f1": 0.626,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 1.2042,
+        "predict_time_ms": 1.609
+      }
+    },
+    {
+      "model_family": "LogisticRegression_Softmax",
+      "representation": "raw_scaled",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            46,
+            4,
+            11,
+            7,
+            7
+          ],
+          [
+            16,
+            25,
+            17,
+            10,
+            7
+          ],
+          [
+            9,
+            7,
+            49,
+            4,
+            6
+          ],
+          [
+            8,
+            10,
+            7,
+            44,
+            6
+          ],
+          [
+            6,
+            3,
+            8,
+            1,
+            46
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5769,
+        "precision_micro": 0.5769,
+        "recall_micro": 0.5769,
+        "f1_micro": 0.5769,
+        "precision_macro": 0.5779,
+        "recall_macro": 0.5811,
+        "f1_macro": 0.5731,
+        "roc_auc_ovr_macro": 0.8235,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5412,
+            "recall": 0.6133,
+            "f1": 0.575,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5102,
+            "recall": 0.3333,
+            "f1": 0.4032,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5326,
+            "recall": 0.6533,
+            "f1": 0.5868,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6667,
+            "recall": 0.5867,
+            "f1": 0.6241,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6389,
+            "recall": 0.7188,
+            "f1": 0.6765,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.0541,
+        "predict_time_ms": 1.5613
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            43,
+            7,
+            10,
+            3,
+            12
+          ],
+          [
+            9,
+            39,
+            14,
+            8,
+            5
+          ],
+          [
+            7,
+            11,
+            49,
+            1,
+            7
+          ],
+          [
+            7,
+            6,
+            9,
+            47,
+            6
+          ],
+          [
+            7,
+            3,
+            7,
+            2,
+            39
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.6061,
+        "precision_micro": 0.6061,
+        "recall_micro": 0.6061,
+        "f1_micro": 0.6061,
+        "precision_macro": 0.6132,
+        "recall_macro": 0.6091,
+        "f1_macro": 0.6074,
+        "roc_auc_ovr_macro": 0.8476,
+        "per_class": {
+          "NORM": {
+            "precision": 0.589,
+            "recall": 0.5733,
+            "f1": 0.5811,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5909,
+            "recall": 0.52,
+            "f1": 0.5532,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5506,
+            "recall": 0.6533,
+            "f1": 0.5976,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7705,
+            "recall": 0.6267,
+            "f1": 0.6912,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5652,
+            "recall": 0.6724,
+            "f1": 0.6142,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.0541,
+        "predict_time_ms": 1.5613
+      }
+    },
+    {
+      "model_family": "k-NN",
+      "representation": "raw_scaled",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            54,
+            2,
+            9,
+            4,
+            6
+          ],
+          [
+            27,
+            18,
+            12,
+            15,
+            3
+          ],
+          [
+            32,
+            7,
+            28,
+            4,
+            4
+          ],
+          [
+            13,
+            2,
+            6,
+            52,
+            2
+          ],
+          [
+            12,
+            1,
+            4,
+            2,
+            45
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5412,
+        "precision_micro": 0.5412,
+        "recall_micro": 0.5412,
+        "f1_micro": 0.5412,
+        "precision_macro": 0.5782,
+        "recall_macro": 0.546,
+        "f1_macro": 0.5356,
+        "roc_auc_ovr_macro": 0.8144,
+        "per_class": {
+          "NORM": {
+            "precision": 0.3913,
+            "recall": 0.72,
+            "f1": 0.507,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.6,
+            "recall": 0.24,
+            "f1": 0.3429,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.4746,
+            "recall": 0.3733,
+            "f1": 0.4179,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6753,
+            "recall": 0.6933,
+            "f1": 0.6842,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.75,
+            "recall": 0.7031,
+            "f1": 0.7258,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.0148,
+        "predict_time_ms": 15.811
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            48,
+            4,
+            9,
+            3,
+            11
+          ],
+          [
+            22,
+            20,
+            9,
+            16,
+            8
+          ],
+          [
+            29,
+            5,
+            29,
+            5,
+            7
+          ],
+          [
+            20,
+            4,
+            5,
+            43,
+            3
+          ],
+          [
+            12,
+            0,
+            5,
+            3,
+            38
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.4972,
+        "precision_micro": 0.4972,
+        "recall_micro": 0.4972,
+        "f1_micro": 0.4972,
+        "precision_macro": 0.5325,
+        "recall_macro": 0.5044,
+        "f1_macro": 0.4954,
+        "roc_auc_ovr_macro": 0.8035,
+        "per_class": {
+          "NORM": {
+            "precision": 0.3664,
+            "recall": 0.64,
+            "f1": 0.466,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.6061,
+            "recall": 0.2667,
+            "f1": 0.3704,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5088,
+            "recall": 0.3867,
+            "f1": 0.4394,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6143,
+            "recall": 0.5733,
+            "f1": 0.5931,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5672,
+            "recall": 0.6552,
+            "f1": 0.608,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.0148,
+        "predict_time_ms": 15.811
+      }
+    },
+    {
+      "model_family": "GaussianNB",
+      "representation": "raw_scaled",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            54,
+            6,
+            5,
+            7,
+            3
+          ],
+          [
+            25,
+            26,
+            8,
+            14,
+            2
+          ],
+          [
+            36,
+            8,
+            16,
+            8,
+            7
+          ],
+          [
+            18,
+            12,
+            5,
+            35,
+            5
+          ],
+          [
+            21,
+            1,
+            5,
+            6,
+            31
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.4451,
+        "precision_micro": 0.4451,
+        "recall_micro": 0.4451,
+        "f1_micro": 0.4451,
+        "precision_macro": 0.4795,
+        "recall_macro": 0.4462,
+        "f1_macro": 0.439,
+        "roc_auc_ovr_macro": 0.7535,
+        "per_class": {
+          "NORM": {
+            "precision": 0.3506,
+            "recall": 0.72,
+            "f1": 0.4716,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.4906,
+            "recall": 0.3467,
+            "f1": 0.4062,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.4103,
+            "recall": 0.2133,
+            "f1": 0.2807,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.5,
+            "recall": 0.4667,
+            "f1": 0.4828,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6458,
+            "recall": 0.4844,
+            "f1": 0.5536,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.0154,
+        "predict_time_ms": 2.1529
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            61,
+            2,
+            2,
+            3,
+            7
+          ],
+          [
+            27,
+            24,
+            8,
+            14,
+            2
+          ],
+          [
+            37,
+            6,
+            15,
+            13,
+            4
+          ],
+          [
+            20,
+            14,
+            4,
+            35,
+            2
+          ],
+          [
+            16,
+            4,
+            6,
+            7,
+            25
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.4469,
+        "precision_micro": 0.4469,
+        "recall_micro": 0.4469,
+        "f1_micro": 0.4469,
+        "precision_macro": 0.4797,
+        "recall_macro": 0.4462,
+        "f1_macro": 0.432,
+        "roc_auc_ovr_macro": 0.7661,
+        "per_class": {
+          "NORM": {
+            "precision": 0.3789,
+            "recall": 0.8133,
+            "f1": 0.5169,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.48,
+            "recall": 0.32,
+            "f1": 0.384,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.4286,
+            "recall": 0.2,
+            "f1": 0.2727,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.4861,
+            "recall": 0.4667,
+            "f1": 0.4762,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.625,
+            "recall": 0.431,
+            "f1": 0.5102,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.0154,
+        "predict_time_ms": 2.1529
+      }
+    },
+    {
+      "model_family": "SVM_RBF_Calibrated",
+      "representation": "raw_scaled",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            41,
+            6,
+            15,
+            7,
+            6
+          ],
+          [
+            12,
+            24,
+            14,
+            19,
+            6
+          ],
+          [
+            7,
+            11,
+            45,
+            4,
+            8
+          ],
+          [
+            8,
+            2,
+            6,
+            52,
+            7
+          ],
+          [
+            7,
+            0,
+            6,
+            1,
+            50
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5824,
+        "precision_micro": 0.5824,
+        "recall_micro": 0.5824,
+        "f1_micro": 0.5824,
+        "precision_macro": 0.5808,
+        "recall_macro": 0.5883,
+        "f1_macro": 0.576,
+        "roc_auc_ovr_macro": 0.8355,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5467,
+            "recall": 0.5467,
+            "f1": 0.5467,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5581,
+            "recall": 0.32,
+            "f1": 0.4068,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5233,
+            "recall": 0.6,
+            "f1": 0.559,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6265,
+            "recall": 0.6933,
+            "f1": 0.6582,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6494,
+            "recall": 0.7812,
+            "f1": 0.7092,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.2822,
+        "predict_time_ms": 83.0263
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            42,
+            5,
+            12,
+            2,
+            14
+          ],
+          [
+            9,
+            29,
+            12,
+            17,
+            8
+          ],
+          [
+            7,
+            4,
+            49,
+            3,
+            12
+          ],
+          [
+            9,
+            5,
+            6,
+            49,
+            6
+          ],
+          [
+            10,
+            1,
+            5,
+            3,
+            39
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.581,
+        "precision_micro": 0.581,
+        "recall_micro": 0.581,
+        "f1_micro": 0.581,
+        "precision_macro": 0.5887,
+        "recall_macro": 0.5851,
+        "f1_macro": 0.5767,
+        "roc_auc_ovr_macro": 0.8413,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5455,
+            "recall": 0.56,
+            "f1": 0.5526,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.6591,
+            "recall": 0.3867,
+            "f1": 0.4874,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5833,
+            "recall": 0.6533,
+            "f1": 0.6164,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6622,
+            "recall": 0.6533,
+            "f1": 0.6577,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.4937,
+            "recall": 0.6724,
+            "f1": 0.5693,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.2822,
+        "predict_time_ms": 83.0263
+      }
+    },
+    {
+      "model_family": "MLP_128x64",
+      "representation": "raw_scaled",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            39,
+            10,
+            11,
+            5,
+            10
+          ],
+          [
+            16,
+            28,
+            13,
+            13,
+            5
+          ],
+          [
+            7,
+            12,
+            44,
+            4,
+            8
+          ],
+          [
+            7,
+            7,
+            4,
+            51,
+            6
+          ],
+          [
+            9,
+            5,
+            6,
+            0,
+            44
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5659,
+        "precision_micro": 0.5659,
+        "recall_micro": 0.5659,
+        "f1_micro": 0.5659,
+        "precision_macro": 0.5634,
+        "recall_macro": 0.5695,
+        "f1_macro": 0.5651,
+        "roc_auc_ovr_macro": 0.8247,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5,
+            "recall": 0.52,
+            "f1": 0.5098,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.4516,
+            "recall": 0.3733,
+            "f1": 0.4088,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5641,
+            "recall": 0.5867,
+            "f1": 0.5752,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6986,
+            "recall": 0.68,
+            "f1": 0.6892,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6027,
+            "recall": 0.6875,
+            "f1": 0.6423,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 2.5755,
+        "predict_time_ms": 6.3308
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            44,
+            4,
+            7,
+            4,
+            16
+          ],
+          [
+            10,
+            37,
+            18,
+            9,
+            1
+          ],
+          [
+            8,
+            10,
+            42,
+            3,
+            12
+          ],
+          [
+            8,
+            10,
+            4,
+            47,
+            6
+          ],
+          [
+            8,
+            1,
+            7,
+            2,
+            40
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5866,
+        "precision_micro": 0.5866,
+        "recall_micro": 0.5866,
+        "f1_micro": 0.5866,
+        "precision_macro": 0.5911,
+        "recall_macro": 0.5913,
+        "f1_macro": 0.5875,
+        "roc_auc_ovr_macro": 0.8298,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5641,
+            "recall": 0.5867,
+            "f1": 0.5752,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5968,
+            "recall": 0.4933,
+            "f1": 0.5401,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5385,
+            "recall": 0.56,
+            "f1": 0.549,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7231,
+            "recall": 0.6267,
+            "f1": 0.6714,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5333,
+            "recall": 0.6897,
+            "f1": 0.6015,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 2.5755,
+        "predict_time_ms": 6.3308
+      }
+    },
+    {
+      "model_family": "LightGBM",
+      "representation": "raw_scaled",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            48,
+            8,
+            11,
+            2,
+            6
+          ],
+          [
+            15,
+            26,
+            16,
+            14,
+            4
+          ],
+          [
+            11,
+            9,
+            47,
+            3,
+            5
+          ],
+          [
+            9,
+            4,
+            5,
+            52,
+            5
+          ],
+          [
+            7,
+            4,
+            5,
+            1,
+            47
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.6044,
+        "precision_micro": 0.6044,
+        "recall_micro": 0.6044,
+        "f1_micro": 0.6044,
+        "precision_macro": 0.6053,
+        "recall_macro": 0.6082,
+        "f1_macro": 0.6022,
+        "roc_auc_ovr_macro": 0.8733,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5333,
+            "recall": 0.64,
+            "f1": 0.5818,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5098,
+            "recall": 0.3467,
+            "f1": 0.4127,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5595,
+            "recall": 0.6267,
+            "f1": 0.5912,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7222,
+            "recall": 0.6933,
+            "f1": 0.7075,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.7015,
+            "recall": 0.7344,
+            "f1": 0.7176,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 5.0383,
+        "predict_time_ms": 32.7583
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            49,
+            8,
+            6,
+            1,
+            11
+          ],
+          [
+            10,
+            37,
+            12,
+            12,
+            4
+          ],
+          [
+            8,
+            9,
+            46,
+            3,
+            9
+          ],
+          [
+            10,
+            6,
+            6,
+            49,
+            4
+          ],
+          [
+            6,
+            2,
+            4,
+            3,
+            43
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.6257,
+        "precision_micro": 0.6257,
+        "recall_micro": 0.6257,
+        "f1_micro": 0.6257,
+        "precision_macro": 0.627,
+        "recall_macro": 0.6309,
+        "f1_macro": 0.626,
+        "roc_auc_ovr_macro": 0.865,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5904,
+            "recall": 0.6533,
+            "f1": 0.6203,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5968,
+            "recall": 0.4933,
+            "f1": 0.5401,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.6216,
+            "recall": 0.6133,
+            "f1": 0.6174,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7206,
+            "recall": 0.6533,
+            "f1": 0.6853,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6056,
+            "recall": 0.7414,
+            "f1": 0.6667,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 5.0383,
+        "predict_time_ms": 32.7583
+      }
+    },
+    {
+      "model_family": "XGBoost",
+      "representation": "raw_scaled",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            43,
+            5,
+            17,
+            2,
+            8
+          ],
+          [
+            13,
+            26,
+            18,
+            13,
+            5
+          ],
+          [
+            11,
+            10,
+            45,
+            4,
+            5
+          ],
+          [
+            9,
+            3,
+            7,
+            53,
+            3
+          ],
+          [
+            6,
+            3,
+            6,
+            0,
+            49
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5934,
+        "precision_micro": 0.5934,
+        "recall_micro": 0.5934,
+        "f1_micro": 0.5934,
+        "precision_macro": 0.5995,
+        "recall_macro": 0.5985,
+        "f1_macro": 0.5924,
+        "roc_auc_ovr_macro": 0.8742,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5244,
+            "recall": 0.5733,
+            "f1": 0.5478,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5532,
+            "recall": 0.3467,
+            "f1": 0.4262,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.4839,
+            "recall": 0.6,
+            "f1": 0.5357,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7361,
+            "recall": 0.7067,
+            "f1": 0.7211,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.7,
+            "recall": 0.7656,
+            "f1": 0.7313,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 9.3456,
+        "predict_time_ms": 4.2147
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            41,
+            8,
+            10,
+            1,
+            15
+          ],
+          [
+            9,
+            33,
+            17,
+            12,
+            4
+          ],
+          [
+            7,
+            6,
+            52,
+            4,
+            6
+          ],
+          [
+            7,
+            8,
+            8,
+            48,
+            4
+          ],
+          [
+            7,
+            1,
+            5,
+            2,
+            43
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.6061,
+        "precision_micro": 0.6061,
+        "recall_micro": 0.6061,
+        "f1_micro": 0.6061,
+        "precision_macro": 0.6091,
+        "recall_macro": 0.6123,
+        "f1_macro": 0.6052,
+        "roc_auc_ovr_macro": 0.8676,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5775,
+            "recall": 0.5467,
+            "f1": 0.5616,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5893,
+            "recall": 0.44,
+            "f1": 0.5038,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5652,
+            "recall": 0.6933,
+            "f1": 0.6228,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7164,
+            "recall": 0.64,
+            "f1": 0.6761,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5972,
+            "recall": 0.7414,
+            "f1": 0.6615,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 9.3456,
+        "predict_time_ms": 4.2147
+      }
+    },
+    {
+      "model_family": "SoftmaxRegressionScratch",
+      "representation": "pca_95",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            46,
+            2,
+            15,
+            5,
+            7
+          ],
+          [
+            17,
+            25,
+            18,
+            10,
+            5
+          ],
+          [
+            6,
+            14,
+            51,
+            0,
+            4
+          ],
+          [
+            9,
+            4,
+            7,
+            47,
+            8
+          ],
+          [
+            7,
+            3,
+            7,
+            2,
+            45
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5879,
+        "precision_micro": 0.5879,
+        "recall_micro": 0.5879,
+        "f1_micro": 0.5879,
+        "precision_macro": 0.5938,
+        "recall_macro": 0.5913,
+        "f1_macro": 0.5848,
+        "roc_auc_ovr_macro": 0.8191,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5412,
+            "recall": 0.6133,
+            "f1": 0.575,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5208,
+            "recall": 0.3333,
+            "f1": 0.4065,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5204,
+            "recall": 0.68,
+            "f1": 0.5896,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7344,
+            "recall": 0.6267,
+            "f1": 0.6763,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6522,
+            "recall": 0.7031,
+            "f1": 0.6767,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.9831,
+        "predict_time_ms": 1.7082
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            44,
+            8,
+            9,
+            3,
+            11
+          ],
+          [
+            11,
+            26,
+            19,
+            15,
+            4
+          ],
+          [
+            7,
+            6,
+            44,
+            3,
+            15
+          ],
+          [
+            8,
+            8,
+            10,
+            45,
+            4
+          ],
+          [
+            8,
+            0,
+            8,
+            4,
+            38
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5503,
+        "precision_micro": 0.5503,
+        "recall_micro": 0.5503,
+        "f1_micro": 0.5503,
+        "precision_macro": 0.5531,
+        "recall_macro": 0.555,
+        "f1_macro": 0.5473,
+        "roc_auc_ovr_macro": 0.8304,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5641,
+            "recall": 0.5867,
+            "f1": 0.5752,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5417,
+            "recall": 0.3467,
+            "f1": 0.4228,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.4889,
+            "recall": 0.5867,
+            "f1": 0.5333,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6429,
+            "recall": 0.6,
+            "f1": 0.6207,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5278,
+            "recall": 0.6552,
+            "f1": 0.5846,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.9831,
+        "predict_time_ms": 1.7082
+      }
+    },
+    {
+      "model_family": "LogisticRegression_Softmax",
+      "representation": "pca_95",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            48,
+            3,
+            14,
+            5,
+            5
+          ],
+          [
+            16,
+            28,
+            16,
+            10,
+            5
+          ],
+          [
+            7,
+            15,
+            47,
+            1,
+            5
+          ],
+          [
+            9,
+            2,
+            7,
+            49,
+            8
+          ],
+          [
+            6,
+            2,
+            8,
+            3,
+            45
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5962,
+        "precision_micro": 0.5962,
+        "recall_micro": 0.5962,
+        "f1_micro": 0.5962,
+        "precision_macro": 0.6023,
+        "recall_macro": 0.5993,
+        "f1_macro": 0.5949,
+        "roc_auc_ovr_macro": 0.817,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5581,
+            "recall": 0.64,
+            "f1": 0.5963,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.56,
+            "recall": 0.3733,
+            "f1": 0.448,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5109,
+            "recall": 0.6267,
+            "f1": 0.5629,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7206,
+            "recall": 0.6533,
+            "f1": 0.6853,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6618,
+            "recall": 0.7031,
+            "f1": 0.6818,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.3022,
+        "predict_time_ms": 6.0139
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            43,
+            8,
+            10,
+            4,
+            10
+          ],
+          [
+            12,
+            28,
+            16,
+            15,
+            4
+          ],
+          [
+            9,
+            8,
+            42,
+            2,
+            14
+          ],
+          [
+            8,
+            7,
+            9,
+            47,
+            4
+          ],
+          [
+            6,
+            2,
+            10,
+            4,
+            36
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5475,
+        "precision_micro": 0.5475,
+        "recall_micro": 0.5475,
+        "f1_micro": 0.5475,
+        "precision_macro": 0.5489,
+        "recall_macro": 0.5508,
+        "f1_macro": 0.5458,
+        "roc_auc_ovr_macro": 0.8295,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5513,
+            "recall": 0.5733,
+            "f1": 0.5621,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5283,
+            "recall": 0.3733,
+            "f1": 0.4375,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.4828,
+            "recall": 0.56,
+            "f1": 0.5185,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6528,
+            "recall": 0.6267,
+            "f1": 0.6395,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5294,
+            "recall": 0.6207,
+            "f1": 0.5714,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.3022,
+        "predict_time_ms": 6.0139
+      }
+    },
+    {
+      "model_family": "k-NN",
+      "representation": "pca_95",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            54,
+            6,
+            8,
+            3,
+            4
+          ],
+          [
+            24,
+            14,
+            15,
+            17,
+            5
+          ],
+          [
+            29,
+            7,
+            33,
+            2,
+            4
+          ],
+          [
+            16,
+            4,
+            5,
+            44,
+            6
+          ],
+          [
+            15,
+            3,
+            6,
+            2,
+            38
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5027,
+        "precision_micro": 0.5027,
+        "recall_micro": 0.5027,
+        "f1_micro": 0.5027,
+        "precision_macro": 0.5219,
+        "recall_macro": 0.5054,
+        "f1_macro": 0.4944,
+        "roc_auc_ovr_macro": 0.7905,
+        "per_class": {
+          "NORM": {
+            "precision": 0.3913,
+            "recall": 0.72,
+            "f1": 0.507,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.4118,
+            "recall": 0.1867,
+            "f1": 0.2569,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.4925,
+            "recall": 0.44,
+            "f1": 0.4648,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6471,
+            "recall": 0.5867,
+            "f1": 0.6154,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6667,
+            "recall": 0.5938,
+            "f1": 0.6281,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.4546,
+        "predict_time_ms": 78.0472
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            51,
+            3,
+            9,
+            2,
+            10
+          ],
+          [
+            23,
+            23,
+            12,
+            11,
+            6
+          ],
+          [
+            32,
+            2,
+            28,
+            5,
+            8
+          ],
+          [
+            21,
+            5,
+            5,
+            41,
+            3
+          ],
+          [
+            14,
+            1,
+            7,
+            5,
+            31
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.486,
+        "precision_micro": 0.486,
+        "recall_micro": 0.486,
+        "f1_micro": 0.486,
+        "precision_macro": 0.5345,
+        "recall_macro": 0.4882,
+        "f1_macro": 0.4861,
+        "roc_auc_ovr_macro": 0.8026,
+        "per_class": {
+          "NORM": {
+            "precision": 0.3617,
+            "recall": 0.68,
+            "f1": 0.4722,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.6765,
+            "recall": 0.3067,
+            "f1": 0.422,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.459,
+            "recall": 0.3733,
+            "f1": 0.4118,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6406,
+            "recall": 0.5467,
+            "f1": 0.5899,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5345,
+            "recall": 0.5345,
+            "f1": 0.5345,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.4546,
+        "predict_time_ms": 78.0472
+      }
+    },
+    {
+      "model_family": "GaussianNB",
+      "representation": "pca_95",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            57,
+            3,
+            5,
+            3,
+            7
+          ],
+          [
+            30,
+            20,
+            8,
+            9,
+            8
+          ],
+          [
+            30,
+            11,
+            23,
+            3,
+            8
+          ],
+          [
+            28,
+            7,
+            1,
+            34,
+            5
+          ],
+          [
+            30,
+            4,
+            3,
+            6,
+            21
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.4258,
+        "precision_micro": 0.4258,
+        "recall_micro": 0.4258,
+        "f1_micro": 0.4258,
+        "precision_macro": 0.4784,
+        "recall_macro": 0.423,
+        "f1_macro": 0.4168,
+        "roc_auc_ovr_macro": 0.7468,
+        "per_class": {
+          "NORM": {
+            "precision": 0.3257,
+            "recall": 0.76,
+            "f1": 0.456,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.4444,
+            "recall": 0.2667,
+            "f1": 0.3333,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.575,
+            "recall": 0.3067,
+            "f1": 0.4,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6182,
+            "recall": 0.4533,
+            "f1": 0.5231,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.4286,
+            "recall": 0.3281,
+            "f1": 0.3717,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.248,
+        "predict_time_ms": 10.9682
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            61,
+            3,
+            2,
+            3,
+            6
+          ],
+          [
+            30,
+            23,
+            11,
+            8,
+            3
+          ],
+          [
+            41,
+            6,
+            14,
+            7,
+            7
+          ],
+          [
+            24,
+            6,
+            5,
+            39,
+            1
+          ],
+          [
+            24,
+            2,
+            5,
+            5,
+            22
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.4441,
+        "precision_micro": 0.4441,
+        "recall_micro": 0.4441,
+        "f1_micro": 0.4441,
+        "precision_macro": 0.4971,
+        "recall_macro": 0.4412,
+        "f1_macro": 0.4303,
+        "roc_auc_ovr_macro": 0.7774,
+        "per_class": {
+          "NORM": {
+            "precision": 0.3389,
+            "recall": 0.8133,
+            "f1": 0.4784,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.575,
+            "recall": 0.3067,
+            "f1": 0.4,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.3784,
+            "recall": 0.1867,
+            "f1": 0.25,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.629,
+            "recall": 0.52,
+            "f1": 0.5693,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5641,
+            "recall": 0.3793,
+            "f1": 0.4536,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.248,
+        "predict_time_ms": 10.9682
+      }
+    },
+    {
+      "model_family": "SVM_RBF_Calibrated",
+      "representation": "pca_95",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            39,
+            7,
+            15,
+            8,
+            6
+          ],
+          [
+            13,
+            23,
+            15,
+            18,
+            6
+          ],
+          [
+            8,
+            12,
+            41,
+            4,
+            10
+          ],
+          [
+            10,
+            1,
+            4,
+            53,
+            7
+          ],
+          [
+            6,
+            0,
+            7,
+            1,
+            50
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5659,
+        "precision_micro": 0.5659,
+        "recall_micro": 0.5659,
+        "f1_micro": 0.5659,
+        "precision_macro": 0.5624,
+        "recall_macro": 0.5723,
+        "f1_macro": 0.5589,
+        "roc_auc_ovr_macro": 0.8318,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5132,
+            "recall": 0.52,
+            "f1": 0.5166,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5349,
+            "recall": 0.3067,
+            "f1": 0.3898,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5,
+            "recall": 0.5467,
+            "f1": 0.5223,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.631,
+            "recall": 0.7067,
+            "f1": 0.6667,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6329,
+            "recall": 0.7812,
+            "f1": 0.6993,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.4128,
+        "predict_time_ms": 69.0997
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            42,
+            4,
+            12,
+            3,
+            14
+          ],
+          [
+            10,
+            26,
+            11,
+            19,
+            9
+          ],
+          [
+            7,
+            5,
+            43,
+            6,
+            14
+          ],
+          [
+            10,
+            6,
+            6,
+            47,
+            6
+          ],
+          [
+            10,
+            1,
+            5,
+            2,
+            40
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5531,
+        "precision_micro": 0.5531,
+        "recall_micro": 0.5531,
+        "f1_micro": 0.5531,
+        "precision_macro": 0.5603,
+        "recall_macro": 0.5593,
+        "f1_macro": 0.5483,
+        "roc_auc_ovr_macro": 0.8337,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5316,
+            "recall": 0.56,
+            "f1": 0.5455,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.619,
+            "recall": 0.3467,
+            "f1": 0.4444,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5584,
+            "recall": 0.5733,
+            "f1": 0.5658,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6104,
+            "recall": 0.6267,
+            "f1": 0.6184,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.4819,
+            "recall": 0.6897,
+            "f1": 0.5674,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.4128,
+        "predict_time_ms": 69.0997
+      }
+    },
+    {
+      "model_family": "MLP_128x64",
+      "representation": "pca_95",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            44,
+            7,
+            12,
+            7,
+            5
+          ],
+          [
+            14,
+            27,
+            11,
+            16,
+            7
+          ],
+          [
+            9,
+            12,
+            43,
+            4,
+            7
+          ],
+          [
+            5,
+            3,
+            8,
+            52,
+            7
+          ],
+          [
+            8,
+            3,
+            8,
+            1,
+            44
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5769,
+        "precision_micro": 0.5769,
+        "recall_micro": 0.5769,
+        "f1_micro": 0.5769,
+        "precision_macro": 0.5744,
+        "recall_macro": 0.5802,
+        "f1_macro": 0.5737,
+        "roc_auc_ovr_macro": 0.8306,
+        "per_class": {
+          "NORM": {
+            "precision": 0.55,
+            "recall": 0.5867,
+            "f1": 0.5677,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5192,
+            "recall": 0.36,
+            "f1": 0.4252,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5244,
+            "recall": 0.5733,
+            "f1": 0.5478,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.65,
+            "recall": 0.6933,
+            "f1": 0.671,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6286,
+            "recall": 0.6875,
+            "f1": 0.6567,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.5586,
+        "predict_time_ms": 2.831
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            43,
+            7,
+            10,
+            4,
+            11
+          ],
+          [
+            13,
+            30,
+            14,
+            13,
+            5
+          ],
+          [
+            8,
+            11,
+            40,
+            4,
+            12
+          ],
+          [
+            10,
+            8,
+            10,
+            43,
+            4
+          ],
+          [
+            10,
+            1,
+            8,
+            4,
+            35
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5335,
+        "precision_micro": 0.5335,
+        "recall_micro": 0.5335,
+        "f1_micro": 0.5335,
+        "precision_macro": 0.5362,
+        "recall_macro": 0.5367,
+        "f1_macro": 0.5333,
+        "roc_auc_ovr_macro": 0.8351,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5119,
+            "recall": 0.5733,
+            "f1": 0.5409,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5263,
+            "recall": 0.4,
+            "f1": 0.4545,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.4878,
+            "recall": 0.5333,
+            "f1": 0.5096,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6324,
+            "recall": 0.5733,
+            "f1": 0.6014,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5224,
+            "recall": 0.6034,
+            "f1": 0.56,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.5586,
+        "predict_time_ms": 2.831
+      }
+    },
+    {
+      "model_family": "LightGBM",
+      "representation": "pca_95",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            45,
+            7,
+            13,
+            4,
+            6
+          ],
+          [
+            18,
+            28,
+            10,
+            14,
+            5
+          ],
+          [
+            9,
+            12,
+            42,
+            3,
+            9
+          ],
+          [
+            10,
+            1,
+            8,
+            49,
+            7
+          ],
+          [
+            7,
+            4,
+            7,
+            1,
+            45
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5742,
+        "precision_micro": 0.5742,
+        "recall_micro": 0.5742,
+        "f1_micro": 0.5742,
+        "precision_macro": 0.5768,
+        "recall_macro": 0.578,
+        "f1_macro": 0.5729,
+        "roc_auc_ovr_macro": 0.8263,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5056,
+            "recall": 0.6,
+            "f1": 0.5488,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5385,
+            "recall": 0.3733,
+            "f1": 0.4409,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.525,
+            "recall": 0.56,
+            "f1": 0.5419,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6901,
+            "recall": 0.6533,
+            "f1": 0.6712,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.625,
+            "recall": 0.7031,
+            "f1": 0.6618,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 1.9004,
+        "predict_time_ms": 21.8258
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            46,
+            6,
+            8,
+            4,
+            11
+          ],
+          [
+            14,
+            33,
+            11,
+            15,
+            2
+          ],
+          [
+            13,
+            7,
+            34,
+            10,
+            11
+          ],
+          [
+            8,
+            10,
+            8,
+            44,
+            5
+          ],
+          [
+            6,
+            2,
+            5,
+            3,
+            42
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5559,
+        "precision_micro": 0.5559,
+        "recall_micro": 0.5559,
+        "f1_micro": 0.5559,
+        "precision_macro": 0.5567,
+        "recall_macro": 0.5635,
+        "f1_macro": 0.5561,
+        "roc_auc_ovr_macro": 0.8181,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5287,
+            "recall": 0.6133,
+            "f1": 0.5679,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.569,
+            "recall": 0.44,
+            "f1": 0.4962,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5152,
+            "recall": 0.4533,
+            "f1": 0.4823,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.5789,
+            "recall": 0.5867,
+            "f1": 0.5828,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5915,
+            "recall": 0.7241,
+            "f1": 0.6512,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 1.9004,
+        "predict_time_ms": 21.8258
+      }
+    },
+    {
+      "model_family": "XGBoost",
+      "representation": "pca_95",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            47,
+            7,
+            10,
+            4,
+            7
+          ],
+          [
+            16,
+            25,
+            13,
+            12,
+            9
+          ],
+          [
+            11,
+            12,
+            41,
+            2,
+            9
+          ],
+          [
+            9,
+            2,
+            6,
+            50,
+            8
+          ],
+          [
+            5,
+            3,
+            8,
+            2,
+            46
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5742,
+        "precision_micro": 0.5742,
+        "recall_micro": 0.5742,
+        "f1_micro": 0.5742,
+        "precision_macro": 0.5733,
+        "recall_macro": 0.5784,
+        "f1_macro": 0.5698,
+        "roc_auc_ovr_macro": 0.8396,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5341,
+            "recall": 0.6267,
+            "f1": 0.5767,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5102,
+            "recall": 0.3333,
+            "f1": 0.4032,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5256,
+            "recall": 0.5467,
+            "f1": 0.5359,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7143,
+            "recall": 0.6667,
+            "f1": 0.6897,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5823,
+            "recall": 0.7188,
+            "f1": 0.6434,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 3.3874,
+        "predict_time_ms": 7.0583
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            47,
+            4,
+            10,
+            1,
+            13
+          ],
+          [
+            15,
+            28,
+            13,
+            17,
+            2
+          ],
+          [
+            15,
+            5,
+            36,
+            7,
+            12
+          ],
+          [
+            5,
+            10,
+            7,
+            45,
+            8
+          ],
+          [
+            3,
+            2,
+            5,
+            4,
+            44
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5587,
+        "precision_micro": 0.5587,
+        "recall_micro": 0.5587,
+        "f1_micro": 0.5587,
+        "precision_macro": 0.5593,
+        "recall_macro": 0.5677,
+        "f1_macro": 0.5557,
+        "roc_auc_ovr_macro": 0.8367,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5529,
+            "recall": 0.6267,
+            "f1": 0.5875,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5714,
+            "recall": 0.3733,
+            "f1": 0.4516,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.507,
+            "recall": 0.48,
+            "f1": 0.4932,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6081,
+            "recall": 0.6,
+            "f1": 0.604,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.557,
+            "recall": 0.7586,
+            "f1": 0.6423,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 3.3874,
+        "predict_time_ms": 7.0583
+      }
+    },
+    {
+      "model_family": "SoftmaxRegressionScratch",
+      "representation": "lda_4d",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            44,
+            4,
+            10,
+            7,
+            10
+          ],
+          [
+            14,
+            26,
+            16,
+            12,
+            7
+          ],
+          [
+            10,
+            7,
+            46,
+            2,
+            10
+          ],
+          [
+            7,
+            9,
+            10,
+            45,
+            4
+          ],
+          [
+            5,
+            5,
+            6,
+            0,
+            48
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5742,
+        "precision_micro": 0.5742,
+        "recall_micro": 0.5742,
+        "f1_micro": 0.5742,
+        "precision_macro": 0.5744,
+        "recall_macro": 0.5793,
+        "f1_macro": 0.5709,
+        "roc_auc_ovr_macro": 0.8186,
+        "per_class": {
+          "NORM": {
+            "precision": 0.55,
+            "recall": 0.5867,
+            "f1": 0.5677,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5098,
+            "recall": 0.3467,
+            "f1": 0.4127,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5227,
+            "recall": 0.6133,
+            "f1": 0.5644,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6818,
+            "recall": 0.6,
+            "f1": 0.6383,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6076,
+            "recall": 0.75,
+            "f1": 0.6713,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 1.2102,
+        "predict_time_ms": 1.5861
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            42,
+            8,
+            8,
+            4,
+            13
+          ],
+          [
+            8,
+            37,
+            17,
+            7,
+            6
+          ],
+          [
+            8,
+            8,
+            46,
+            3,
+            10
+          ],
+          [
+            8,
+            7,
+            9,
+            45,
+            6
+          ],
+          [
+            4,
+            4,
+            10,
+            2,
+            38
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.581,
+        "precision_micro": 0.581,
+        "recall_micro": 0.581,
+        "f1_micro": 0.581,
+        "precision_macro": 0.5895,
+        "recall_macro": 0.5844,
+        "f1_macro": 0.5822,
+        "roc_auc_ovr_macro": 0.8401,
+        "per_class": {
+          "NORM": {
+            "precision": 0.6,
+            "recall": 0.56,
+            "f1": 0.5793,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5781,
+            "recall": 0.4933,
+            "f1": 0.5324,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5111,
+            "recall": 0.6133,
+            "f1": 0.5576,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7377,
+            "recall": 0.6,
+            "f1": 0.6618,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5205,
+            "recall": 0.6552,
+            "f1": 0.5802,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 1.2102,
+        "predict_time_ms": 1.5861
+      }
+    },
+    {
+      "model_family": "LogisticRegression_Softmax",
+      "representation": "lda_4d",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            44,
+            4,
+            10,
+            7,
+            10
+          ],
+          [
+            15,
+            26,
+            16,
+            12,
+            6
+          ],
+          [
+            10,
+            7,
+            46,
+            2,
+            10
+          ],
+          [
+            7,
+            10,
+            9,
+            45,
+            4
+          ],
+          [
+            5,
+            5,
+            6,
+            0,
+            48
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5742,
+        "precision_micro": 0.5742,
+        "recall_micro": 0.5742,
+        "f1_micro": 0.5742,
+        "precision_macro": 0.5738,
+        "recall_macro": 0.5793,
+        "f1_macro": 0.5712,
+        "roc_auc_ovr_macro": 0.8187,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5432,
+            "recall": 0.5867,
+            "f1": 0.5641,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5,
+            "recall": 0.3467,
+            "f1": 0.4094,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5287,
+            "recall": 0.6133,
+            "f1": 0.5679,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6818,
+            "recall": 0.6,
+            "f1": 0.6383,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6154,
+            "recall": 0.75,
+            "f1": 0.6761,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.336,
+        "predict_time_ms": 8.5695
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            41,
+            8,
+            8,
+            5,
+            13
+          ],
+          [
+            8,
+            37,
+            17,
+            7,
+            6
+          ],
+          [
+            8,
+            8,
+            45,
+            3,
+            11
+          ],
+          [
+            8,
+            7,
+            9,
+            45,
+            6
+          ],
+          [
+            4,
+            4,
+            10,
+            2,
+            38
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5754,
+        "precision_micro": 0.5754,
+        "recall_micro": 0.5754,
+        "f1_micro": 0.5754,
+        "precision_macro": 0.5835,
+        "recall_macro": 0.579,
+        "f1_macro": 0.5767,
+        "roc_auc_ovr_macro": 0.8401,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5942,
+            "recall": 0.5467,
+            "f1": 0.5694,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5781,
+            "recall": 0.4933,
+            "f1": 0.5324,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5056,
+            "recall": 0.6,
+            "f1": 0.5488,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7258,
+            "recall": 0.6,
+            "f1": 0.6569,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5135,
+            "recall": 0.6552,
+            "f1": 0.5758,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.336,
+        "predict_time_ms": 8.5695
+      }
+    },
+    {
+      "model_family": "k-NN",
+      "representation": "lda_4d",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            46,
+            6,
+            11,
+            6,
+            6
+          ],
+          [
+            13,
+            29,
+            13,
+            12,
+            8
+          ],
+          [
+            17,
+            9,
+            37,
+            4,
+            8
+          ],
+          [
+            8,
+            9,
+            7,
+            44,
+            7
+          ],
+          [
+            7,
+            7,
+            9,
+            0,
+            41
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5412,
+        "precision_micro": 0.5412,
+        "recall_micro": 0.5412,
+        "f1_micro": 0.5412,
+        "precision_macro": 0.5443,
+        "recall_macro": 0.5441,
+        "f1_macro": 0.5413,
+        "roc_auc_ovr_macro": 0.8016,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5055,
+            "recall": 0.6133,
+            "f1": 0.5542,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.4833,
+            "recall": 0.3867,
+            "f1": 0.4296,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.4805,
+            "recall": 0.4933,
+            "f1": 0.4868,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6667,
+            "recall": 0.5867,
+            "f1": 0.6241,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5857,
+            "recall": 0.6406,
+            "f1": 0.6119,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.3387,
+        "predict_time_ms": 16.0937
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            44,
+            7,
+            6,
+            3,
+            15
+          ],
+          [
+            11,
+            33,
+            17,
+            7,
+            7
+          ],
+          [
+            11,
+            6,
+            43,
+            5,
+            10
+          ],
+          [
+            8,
+            6,
+            10,
+            44,
+            7
+          ],
+          [
+            9,
+            4,
+            7,
+            2,
+            36
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5587,
+        "precision_micro": 0.5587,
+        "recall_micro": 0.5587,
+        "f1_micro": 0.5587,
+        "precision_macro": 0.5678,
+        "recall_macro": 0.5615,
+        "f1_macro": 0.5587,
+        "roc_auc_ovr_macro": 0.816,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5301,
+            "recall": 0.5867,
+            "f1": 0.557,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5893,
+            "recall": 0.44,
+            "f1": 0.5038,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5181,
+            "recall": 0.5733,
+            "f1": 0.5443,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7213,
+            "recall": 0.5867,
+            "f1": 0.6471,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.48,
+            "recall": 0.6207,
+            "f1": 0.5414,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.3387,
+        "predict_time_ms": 16.0937
+      }
+    },
+    {
+      "model_family": "GaussianNB",
+      "representation": "lda_4d",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            49,
+            5,
+            12,
+            3,
+            6
+          ],
+          [
+            14,
+            25,
+            18,
+            11,
+            7
+          ],
+          [
+            8,
+            10,
+            44,
+            3,
+            10
+          ],
+          [
+            7,
+            11,
+            9,
+            44,
+            4
+          ],
+          [
+            5,
+            5,
+            7,
+            0,
+            47
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5742,
+        "precision_micro": 0.5742,
+        "recall_micro": 0.5742,
+        "f1_micro": 0.5742,
+        "precision_macro": 0.5764,
+        "recall_macro": 0.5789,
+        "f1_macro": 0.5727,
+        "roc_auc_ovr_macro": 0.8226,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5904,
+            "recall": 0.6533,
+            "f1": 0.6203,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.4464,
+            "recall": 0.3333,
+            "f1": 0.3817,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.4889,
+            "recall": 0.5867,
+            "f1": 0.5333,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7213,
+            "recall": 0.5867,
+            "f1": 0.6471,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.6351,
+            "recall": 0.7344,
+            "f1": 0.6812,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.2935,
+        "predict_time_ms": 5.6438
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            41,
+            10,
+            10,
+            0,
+            14
+          ],
+          [
+            10,
+            39,
+            14,
+            7,
+            5
+          ],
+          [
+            9,
+            6,
+            48,
+            4,
+            8
+          ],
+          [
+            9,
+            9,
+            9,
+            44,
+            4
+          ],
+          [
+            4,
+            4,
+            10,
+            2,
+            38
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5866,
+        "precision_micro": 0.5866,
+        "recall_micro": 0.5866,
+        "f1_micro": 0.5866,
+        "precision_macro": 0.5971,
+        "recall_macro": 0.5897,
+        "f1_macro": 0.5886,
+        "roc_auc_ovr_macro": 0.8379,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5616,
+            "recall": 0.5467,
+            "f1": 0.5541,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5735,
+            "recall": 0.52,
+            "f1": 0.5455,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5275,
+            "recall": 0.64,
+            "f1": 0.5783,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7719,
+            "recall": 0.5867,
+            "f1": 0.6667,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5507,
+            "recall": 0.6552,
+            "f1": 0.5984,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.2935,
+        "predict_time_ms": 5.6438
+      }
+    },
+    {
+      "model_family": "SVM_RBF_Calibrated",
+      "representation": "lda_4d",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            44,
+            4,
+            9,
+            8,
+            10
+          ],
+          [
+            13,
+            26,
+            15,
+            16,
+            5
+          ],
+          [
+            11,
+            8,
+            43,
+            3,
+            10
+          ],
+          [
+            7,
+            11,
+            7,
+            44,
+            6
+          ],
+          [
+            6,
+            6,
+            6,
+            0,
+            46
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5577,
+        "precision_micro": 0.5577,
+        "recall_micro": 0.5577,
+        "f1_micro": 0.5577,
+        "precision_macro": 0.5541,
+        "recall_macro": 0.5624,
+        "f1_macro": 0.5548,
+        "roc_auc_ovr_macro": 0.8201,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5432,
+            "recall": 0.5867,
+            "f1": 0.5641,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.4727,
+            "recall": 0.3467,
+            "f1": 0.4,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5375,
+            "recall": 0.5733,
+            "f1": 0.5548,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6197,
+            "recall": 0.5867,
+            "f1": 0.6027,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5974,
+            "recall": 0.7188,
+            "f1": 0.6525,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.4234,
+        "predict_time_ms": 16.5447
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            44,
+            10,
+            5,
+            3,
+            13
+          ],
+          [
+            9,
+            39,
+            13,
+            8,
+            6
+          ],
+          [
+            9,
+            7,
+            45,
+            4,
+            10
+          ],
+          [
+            6,
+            5,
+            9,
+            48,
+            7
+          ],
+          [
+            5,
+            4,
+            10,
+            2,
+            37
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.595,
+        "precision_micro": 0.595,
+        "recall_micro": 0.595,
+        "f1_micro": 0.595,
+        "precision_macro": 0.5994,
+        "recall_macro": 0.5969,
+        "f1_macro": 0.5951,
+        "roc_auc_ovr_macro": 0.8159,
+        "per_class": {
+          "NORM": {
+            "precision": 0.6027,
+            "recall": 0.5867,
+            "f1": 0.5946,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.6,
+            "recall": 0.52,
+            "f1": 0.5571,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5488,
+            "recall": 0.6,
+            "f1": 0.5732,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7385,
+            "recall": 0.64,
+            "f1": 0.6857,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5068,
+            "recall": 0.6379,
+            "f1": 0.5649,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.4234,
+        "predict_time_ms": 16.5447
+      }
+    },
+    {
+      "model_family": "MLP_128x64",
+      "representation": "lda_4d",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            47,
+            4,
+            8,
+            6,
+            10
+          ],
+          [
+            16,
+            23,
+            17,
+            13,
+            6
+          ],
+          [
+            13,
+            8,
+            42,
+            2,
+            10
+          ],
+          [
+            8,
+            10,
+            8,
+            43,
+            6
+          ],
+          [
+            6,
+            5,
+            6,
+            0,
+            47
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5549,
+        "precision_micro": 0.5549,
+        "recall_micro": 0.5549,
+        "f1_micro": 0.5549,
+        "precision_macro": 0.5535,
+        "recall_macro": 0.5602,
+        "f1_macro": 0.5504,
+        "roc_auc_ovr_macro": 0.8144,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5222,
+            "recall": 0.6267,
+            "f1": 0.5697,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.46,
+            "recall": 0.3067,
+            "f1": 0.368,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5185,
+            "recall": 0.56,
+            "f1": 0.5385,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6719,
+            "recall": 0.5733,
+            "f1": 0.6187,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5949,
+            "recall": 0.7344,
+            "f1": 0.6573,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.5025,
+        "predict_time_ms": 1.8332
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            44,
+            8,
+            6,
+            3,
+            14
+          ],
+          [
+            13,
+            34,
+            16,
+            7,
+            5
+          ],
+          [
+            11,
+            8,
+            42,
+            3,
+            11
+          ],
+          [
+            8,
+            6,
+            9,
+            46,
+            6
+          ],
+          [
+            5,
+            3,
+            8,
+            2,
+            40
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5754,
+        "precision_micro": 0.5754,
+        "recall_micro": 0.5754,
+        "f1_micro": 0.5754,
+        "precision_macro": 0.5837,
+        "recall_macro": 0.5806,
+        "f1_macro": 0.5767,
+        "roc_auc_ovr_macro": 0.8414,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5432,
+            "recall": 0.5867,
+            "f1": 0.5641,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5763,
+            "recall": 0.4533,
+            "f1": 0.5075,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5185,
+            "recall": 0.56,
+            "f1": 0.5385,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7541,
+            "recall": 0.6133,
+            "f1": 0.6765,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5263,
+            "recall": 0.6897,
+            "f1": 0.597,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.5025,
+        "predict_time_ms": 1.8332
+      }
+    },
+    {
+      "model_family": "LightGBM",
+      "representation": "lda_4d",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            42,
+            3,
+            13,
+            9,
+            8
+          ],
+          [
+            17,
+            26,
+            12,
+            13,
+            7
+          ],
+          [
+            11,
+            9,
+            41,
+            4,
+            10
+          ],
+          [
+            5,
+            13,
+            8,
+            40,
+            9
+          ],
+          [
+            7,
+            7,
+            6,
+            0,
+            44
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5302,
+        "precision_micro": 0.5302,
+        "recall_micro": 0.5302,
+        "f1_micro": 0.5302,
+        "precision_macro": 0.5286,
+        "recall_macro": 0.5348,
+        "f1_macro": 0.5284,
+        "roc_auc_ovr_macro": 0.8095,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5122,
+            "recall": 0.56,
+            "f1": 0.535,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.4483,
+            "recall": 0.3467,
+            "f1": 0.391,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5125,
+            "recall": 0.5467,
+            "f1": 0.529,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6061,
+            "recall": 0.5333,
+            "f1": 0.5674,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5641,
+            "recall": 0.6875,
+            "f1": 0.6197,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.6637,
+        "predict_time_ms": 14.6733
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            44,
+            7,
+            6,
+            5,
+            13
+          ],
+          [
+            11,
+            38,
+            15,
+            5,
+            6
+          ],
+          [
+            14,
+            8,
+            41,
+            3,
+            9
+          ],
+          [
+            5,
+            6,
+            10,
+            47,
+            7
+          ],
+          [
+            7,
+            5,
+            6,
+            4,
+            36
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5754,
+        "precision_micro": 0.5754,
+        "recall_micro": 0.5754,
+        "f1_micro": 0.5754,
+        "precision_macro": 0.5808,
+        "recall_macro": 0.5775,
+        "f1_macro": 0.5762,
+        "roc_auc_ovr_macro": 0.8205,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5432,
+            "recall": 0.5867,
+            "f1": 0.5641,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5938,
+            "recall": 0.5067,
+            "f1": 0.5468,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5256,
+            "recall": 0.5467,
+            "f1": 0.5359,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7344,
+            "recall": 0.6267,
+            "f1": 0.6763,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.507,
+            "recall": 0.6207,
+            "f1": 0.5581,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.6637,
+        "predict_time_ms": 14.6733
+      }
+    },
+    {
+      "model_family": "XGBoost",
+      "representation": "lda_4d",
+      "val_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            43,
+            4,
+            10,
+            10,
+            8
+          ],
+          [
+            14,
+            27,
+            14,
+            13,
+            7
+          ],
+          [
+            13,
+            7,
+            41,
+            3,
+            11
+          ],
+          [
+            5,
+            11,
+            8,
+            44,
+            7
+          ],
+          [
+            6,
+            7,
+            6,
+            0,
+            45
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.5495,
+        "precision_micro": 0.5495,
+        "recall_micro": 0.5495,
+        "f1_micro": 0.5495,
+        "precision_macro": 0.5475,
+        "recall_macro": 0.554,
+        "f1_macro": 0.5473,
+        "roc_auc_ovr_macro": 0.8187,
+        "per_class": {
+          "NORM": {
+            "precision": 0.5309,
+            "recall": 0.5733,
+            "f1": 0.5513,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.4821,
+            "recall": 0.36,
+            "f1": 0.4122,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.519,
+            "recall": 0.5467,
+            "f1": 0.5325,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.6286,
+            "recall": 0.5867,
+            "f1": 0.6069,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5769,
+            "recall": 0.7031,
+            "f1": 0.6338,
+            "support": 64
+          }
+        },
+        "fit_time_sec": 0.5386,
+        "predict_time_ms": 4.1465
+      },
+      "test_metrics": {
+        "confusion_matrix_5x5": [
+          [
+            44,
+            7,
+            6,
+            5,
+            13
+          ],
+          [
+            11,
+            37,
+            14,
+            7,
+            6
+          ],
+          [
+            11,
+            9,
+            40,
+            5,
+            10
+          ],
+          [
+            7,
+            4,
+            9,
+            49,
+            6
+          ],
+          [
+            6,
+            5,
+            5,
+            4,
+            38
+          ]
+        ],
+        "class_names": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "accuracy": 0.581,
+        "precision_micro": 0.581,
+        "recall_micro": 0.581,
+        "f1_micro": 0.581,
+        "precision_macro": 0.583,
+        "recall_macro": 0.5844,
+        "f1_macro": 0.5809,
+        "roc_auc_ovr_macro": 0.8298,
+        "per_class": {
+          "NORM": {
+            "precision": 0.557,
+            "recall": 0.5867,
+            "f1": 0.5714,
+            "support": 75
+          },
+          "MI": {
+            "precision": 0.5968,
+            "recall": 0.4933,
+            "f1": 0.5401,
+            "support": 75
+          },
+          "STTC": {
+            "precision": 0.5405,
+            "recall": 0.5333,
+            "f1": 0.5369,
+            "support": 75
+          },
+          "CD": {
+            "precision": 0.7,
+            "recall": 0.6533,
+            "f1": 0.6759,
+            "support": 75
+          },
+          "HYP": {
+            "precision": 0.5205,
+            "recall": 0.6552,
+            "f1": 0.5802,
+            "support": 58
+          }
+        },
+        "fit_time_sec": 0.5386,
+        "predict_time_ms": 4.1465
+      }
+    }
+  ]
+}

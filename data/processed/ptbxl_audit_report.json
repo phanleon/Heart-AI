@@ -1,0 +1,48 @@
+{
+  "raw_total_records": 21799,
+  "single_superclass_records_total": 16307,
+  "multi_superclass_excluded_records": 5068,
+  "no_diagnostic_superclass_excluded_records": 424,
+  "full_single_superclass_distribution": {
+    "NORM": 9097,
+    "MI": 2548,
+    "STTC": 2387,
+    "CD": 1729,
+    "HYP": 546
+  },
+  "extracted_cohort_total": 2322,
+  "num_extracted_features": 194,
+  "splits": {
+    "train_folds_1_8": 1600,
+    "val_fold_9": 364,
+    "test_fold_10": 358
+  },
+  "class_distribution_by_split": {
+    "train": {
+      "NORM": 320,
+      "MI": 320,
+      "STTC": 320,
+      "CD": 320,
+      "HYP": 320
+    },
+    "val": {
+      "NORM": 75,
+      "MI": 75,
+      "STTC": 75,
+      "CD": 75,
+      "HYP": 64
+    },
+    "test": {
+      "NORM": 75,
+      "MI": 75,
+      "STTC": 75,
+      "CD": 75,
+      "HYP": 58
+    }
+  },
+  "patient_overlap_check": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0
+  }
+}

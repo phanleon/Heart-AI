@@ -1,0 +1,169 @@
+{
+  "uci_audit": {
+    "dataset_type": "uci",
+    "num_rows": 920,
+    "num_cols": 16,
+    "integrity": {
+      "age_out_of_bounds": 0,
+      "trestbps_out_of_bounds": 1,
+      "chol_out_of_bounds": 172,
+      "thalach_out_of_bounds": 0,
+      "oldpeak_out_of_bounds": 12,
+      "ca_out_of_bounds": 0,
+      "chol_non_positive": 172,
+      "trestbps_non_positive": 1,
+      "total_violating_rows": 172
+    },
+    "completeness": {
+      "missing_counts": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 59,
+        "chol": 30,
+        "fbs": 90,
+        "restecg": 2,
+        "thalach": 55,
+        "exang": 55,
+        "oldpeak": 62,
+        "slope": 309,
+        "ca": 611,
+        "thal": 486,
+        "num": 0,
+        "source": 0,
+        "target": 0
+      },
+      "missing_pct": {
+        "age": 0.0,
+        "sex": 0.0,
+        "cp": 0.0,
+        "trestbps": 6.41,
+        "chol": 3.26,
+        "fbs": 9.78,
+        "restecg": 0.22,
+        "thalach": 5.98,
+        "exang": 5.98,
+        "oldpeak": 6.74,
+        "slope": 33.59,
+        "ca": 66.41,
+        "thal": 52.83,
+        "num": 0.0,
+        "source": 0.0,
+        "target": 0.0
+      },
+      "total_missing_cells": 1759
+    },
+    "homogeneity": {
+      "age_unit_detected": "years",
+      "age_median_raw": 54.0,
+      "gender_unique_values": [
+        0.0,
+        1.0
+      ],
+      "requires_binary_remapping": false
+    },
+    "structures": {
+      "NUMERICAL_COLS": [
+        "age",
+        "trestbps",
+        "chol",
+        "thalach",
+        "oldpeak",
+        "ca"
+      ],
+      "CATEGORICAL_NOMINAL_COLS": [
+        "cp",
+        "restecg",
+        "thal"
+      ],
+      "CATEGORICAL_ORDINAL_COLS": [
+        "sex",
+        "fbs",
+        "exang",
+        "slope"
+      ]
+    }
+  },
+  "uci_splits": {
+    "train": 644,
+    "val": 138,
+    "test": 138
+  },
+  "kaggle_audit": {
+    "dataset_type": "kaggle",
+    "num_rows": 70000,
+    "num_cols": 12,
+    "integrity": {
+      "age_out_of_bounds": 0,
+      "height_out_of_bounds": 53,
+      "weight_out_of_bounds": 7,
+      "ap_hi_out_of_bounds": 228,
+      "ap_lo_out_of_bounds": 1009,
+      "ap_hi_le_ap_lo": 1236,
+      "total_violating_rows": 1379
+    },
+    "completeness": {
+      "missing_counts": {
+        "age": 0,
+        "gender": 0,
+        "height": 0,
+        "weight": 0,
+        "ap_hi": 0,
+        "ap_lo": 0,
+        "cholesterol": 0,
+        "gluc": 0,
+        "smoke": 0,
+        "alco": 0,
+        "active": 0,
+        "cardio": 0
+      },
+      "missing_pct": {
+        "age": 0.0,
+        "gender": 0.0,
+        "height": 0.0,
+        "weight": 0.0,
+        "ap_hi": 0.0,
+        "ap_lo": 0.0,
+        "cholesterol": 0.0,
+        "gluc": 0.0,
+        "smoke": 0.0,
+        "alco": 0.0,
+        "active": 0.0,
+        "cardio": 0.0
+      },
+      "total_missing_cells": 0
+    },
+    "homogeneity": {
+      "age_unit_detected": "days",
+      "age_median_raw": 19703.0,
+      "gender_unique_values": [
+        1,
+        2
+      ],
+      "requires_binary_remapping": true
+    },
+    "structures": {
+      "NUMERICAL_COLS": [
+        "age",
+        "height",
+        "weight",
+        "ap_hi",
+        "ap_lo"
+      ],
+      "CATEGORICAL_NOMINAL_COLS": [],
+      "CATEGORICAL_ORDINAL_COLS": [
+        "gender",
+        "cholesterol",
+        "gluc",
+        "smoke",
+        "alco",
+        "active"
+      ]
+    }
+  },
+  "kaggle_splits": {
+    "train": 49000,
+    "val": 10500,
+    "test": 10500
+  }
+}

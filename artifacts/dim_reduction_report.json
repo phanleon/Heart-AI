@@ -1,0 +1,70 @@
+{
+  "input_dim_D": 28,
+  "pca_k_95": 13,
+  "pca_k_99": 18,
+  "pca_cumulative_variance": [
+    0.2616,
+    0.4168,
+    0.5396,
+    0.6291,
+    0.6984,
+    0.758,
+    0.8055,
+    0.8512,
+    0.8848,
+    0.9044,
+    0.9223,
+    0.9387,
+    0.9542,
+    0.9656,
+    0.9747,
+    0.9814,
+    0.9873,
+    0.9917,
+    0.9955,
+    0.9989,
+    0.9999,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "lda_multiclass_explained_variance_ratio": [
+    0.8082,
+    0.1328,
+    0.0357,
+    0.0233
+  ],
+  "truncated_svd": {
+    "original_frobenius_norm": 110.6165,
+    "svd_evaluations": [
+      {
+        "k": 2,
+        "explained_variance_sum": 0.4167,
+        "frobenius_error": 87.532,
+        "relative_frobenius_error": 0.7913
+      },
+      {
+        "k": 5,
+        "explained_variance_sum": 0.6354,
+        "frobenius_error": 63.344,
+        "relative_frobenius_error": 0.5726
+      },
+      {
+        "k": 10,
+        "explained_variance_sum": 0.8899,
+        "frobenius_error": 34.828,
+        "relative_frobenius_error": 0.3149
+      },
+      {
+        "k": 15,
+        "explained_variance_sum": 0.9667,
+        "frobenius_error": 19.1279,
+        "relative_frobenius_error": 0.1729
+      }
+    ]
+  }
+}
