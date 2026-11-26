@@ -49,38 +49,18 @@ TEMPLATE_PATH = BASE_DIR / "BCTL.docx"
 OUTPUT_DOCX_PATH = BASE_DIR / "BAO_CAO_CHAN_DOAN_BENH_TIM_MACH.docx"
 
 ACRONYMS: List[Tuple[str, str]] = [
-    ("AI", "Artificial Intelligence — Trí tuệ nhân tạo"),
+    ("AI / XAI", "Artificial Intelligence / Explainable AI — Trí tuệ nhân tạo / Trí tuệ nhân tạo có giải thích"),
     ("API", "Application Programming Interface — Giao diện lập trình ứng dụng"),
-    ("AUC", "Area Under the Curve — Diện tích dưới đường cong đánh giá"),
-    ("BMI", "Body Mass Index — Chỉ số khối cơ thể (kg/m²)"),
     ("CAD", "Coronary Artery Disease — Bệnh động mạch vành"),
-    ("CD", "Conduction Disturbance — Rối loạn dẫn truyền tim (nhóm bệnh PTB-XL)"),
-    ("CV", "Cross-Validation — Kiểm định chéo phân tầng"),
     ("ECG", "Electrocardiogram — Điện tâm đồ (12 chuyển đạo)"),
-    ("FFT", "Fast Fourier Transform — Biến đổi Fourier nhanh phân tích phổ tần số"),
-    ("FN / FP", "False Negative / False Positive — Âm tính giả / Dương tính giả"),
-    ("HYP", "Hypertrophy — Phì đại cơ tim (nhóm bệnh PTB-XL)"),
-    ("IQR", "Interquartile Range — Khoảng tứ phân vị (Q3 − Q1)"),
-    ("k-NN", "k-Nearest Neighbors — Thuật toán k láng giềng gần nhất"),
     ("LDA", "Linear Discriminant Analysis — Phân tích biệt thức tuyến tính có giám sát"),
-    ("MAP", "Mean Arterial Pressure / Maximum A Posteriori — Huyết áp động mạch trung bình / Ước lượng hậu nghiệm cực đại"),
-    ("MI", "Myocardial Infarction — Nhồi máu cơ tim (nhóm bệnh PTB-XL)"),
     ("ML", "Machine Learning — Học máy"),
     ("MLP", "Multi-Layer Perceptron — Mạng nơ-ron đa tầng"),
-    ("NB", "Naïve Bayes — Bộ phân lớp Bayes ngây thơ"),
-    ("NORM", "Normal ECG — Điện tâm đồ bình thường (nhóm chuẩn PTB-XL)"),
     ("PCA", "Principal Component Analysis — Phân tích thành phần chính"),
-    ("PR-AUC", "Precision-Recall Area Under Curve — Diện tích dưới đường cong Precision-Recall"),
     ("ROC-AUC", "Receiver Operating Characteristic Area Under Curve — Diện tích dưới đường cong ROC"),
     ("SHAP", "SHapley Additive exPlanations — Giải thích mô hình dựa trên giá trị Shapley"),
     ("SMOTE", "Synthetic Minority Over-sampling Technique — Kỹ thuật tăng cường mẫu thiểu số tổng hợp"),
-    ("SRM", "Structural Risk Minimization — Nguyên lý cực tiểu hóa rủi ro cấu trúc (SVM)"),
-    ("STTC", "ST/T Change — Biến đổi đoạn ST và sóng T / Thiếu máu cục bộ cơ tim (PTB-XL)"),
-    ("SVD", "Singular Value Decomposition — Phân rã giá trị kỳ dị"),
     ("SVM", "Support Vector Machine — Máy vectơ hỗ trợ"),
-    ("TN / TP", "True Negative / True Positive — Âm tính thật / Dương tính thật"),
-    ("UCI", "University of California, Irvine — Kho lưu trữ dữ liệu học máy UCI"),
-    ("XAI", "Explainable Artificial Intelligence — Trí tuệ nhân tạo có khả năng giải thích"),
 ]
 
 
@@ -110,6 +90,7 @@ def configure_styles(doc: Document) -> None:
         ("Normal", 13.0, False),
         ("Heading 1", 14.0, True),
         ("Heading 2", 13.0, True),
+        ("TOC Heading", 14.0, True),
         ("List Paragraph", 13.0, False),
     ]:
         if s_name in doc.styles:
@@ -139,6 +120,29 @@ def configure_styles(doc: Document) -> None:
         outline = OxmlElement("w:outlineLvl")
         outline.set(qn("w:val"), "2")
         pPr.append(outline)
+
+    # Add Caption style if missing so automatic Table of Tables / Table of Figures work natively
+    if "Caption" not in doc.styles:
+        cap = doc.styles.add_style("Caption", WD_STYLE_TYPE.PARAGRAPH)
+        cap.base_style = doc.styles["Normal"]
+        cap.font.name = "Times New Roman"
+        cap.font.size = Pt(12.0)
+        cap.font.bold = True
+        cap.font.color.rgb = RGBColor(0, 0, 0)
+        rPr = cap._element.get_or_add_rPr()
+        rFonts = rPr.find(qn("w:rFonts"))
+        if rFonts is None:
+            rFonts = OxmlElement("w:rFonts")
+            rPr.insert(0, rFonts)
+        for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+            rFonts.set(qn(attr), "Times New Roman")
+
+    # Enable automatic field update when document is opened in Word
+    settings_el = doc.settings.element
+    if settings_el.find(qn("w:updateFields")) is None:
+        upd = OxmlElement("w:updateFields")
+        upd.set(qn("w:val"), "true")
+        settings_el.append(upd)
 
 
 def set_cell_borders(cell, color: str = "444444", sz: str = "4") -> None:
@@ -193,16 +197,35 @@ def set_row_cant_split(row) -> None:
         trPr.append(OxmlElement("w:cantSplit"))
 
 
-def add_toc_field(paragraph) -> None:
-    run = paragraph.add_run()
-    fldChar1 = parse_xml(r'<w:fldChar %s w:fldCharType="begin"/>' % nsdecls("w"))
-    instrText = parse_xml(r'<w:instrText %s xml:space="preserve"> TOC \o "1-3" \h \z \u </w:instrText>' % nsdecls("w"))
-    fldChar2 = parse_xml(r'<w:fldChar %s w:fldCharType="separate"/>' % nsdecls("w"))
-    fldChar3 = parse_xml(r'<w:fldChar %s w:fldCharType="end"/>' % nsdecls("w"))
-    run._r.append(fldChar1)
-    run._r.append(instrText)
-    run._r.append(fldChar2)
-    run._r.append(fldChar3)
+def add_word_field(
+    paragraph,
+    field_instr: str,
+    cached_text: str = "",
+    size_pt: float = 12.0,
+    bold: bool = False,
+    italic: bool = False,
+    color: Optional[RGBColor] = None,
+) -> None:
+    """Insert a genuine dirty Word field (TOC, LOT, LOF, or SEQ) so Word updates it automatically."""
+    r_begin = paragraph.add_run()
+    set_run_font(r_begin, size_pt=size_pt, bold=bold, italic=italic, color=color)
+    r_begin._r.append(parse_xml(r'<w:fldChar %s w:fldCharType="begin" w:dirty="true"/>' % nsdecls("w")))
+
+    r_instr = paragraph.add_run()
+    set_run_font(r_instr, size_pt=size_pt, bold=bold, italic=italic, color=color)
+    r_instr._r.append(parse_xml(f'<w:instrText {nsdecls("w")} xml:space="preserve">{field_instr}</w:instrText>'))
+
+    r_sep = paragraph.add_run()
+    set_run_font(r_sep, size_pt=size_pt, bold=bold, italic=italic, color=color)
+    r_sep._r.append(parse_xml(r'<w:fldChar %s w:fldCharType="separate"/>' % nsdecls("w")))
+
+    if cached_text:
+        r_val = paragraph.add_run(cached_text)
+        set_run_font(r_val, size_pt=size_pt, bold=bold, italic=italic, color=color)
+
+    r_end = paragraph.add_run()
+    set_run_font(r_end, size_pt=size_pt, bold=bold, italic=italic, color=color)
+    r_end._r.append(parse_xml(r'<w:fldChar %s w:fldCharType="end"/>' % nsdecls("w")))
 
 
 def replace_paragraph_preserving_style(p, new_text: str, size_pt: Optional[float] = None, bold: Optional[bool] = None) -> None:
@@ -227,16 +250,16 @@ def replace_paragraph_preserving_style(p, new_text: str, size_pt: Optional[float
 class ReportBuilder:
     def __init__(self, doc: Document):
         self.doc = doc
-        self.table_registry: List[str] = []
-        self.figure_registry: List[str] = []
+        self.table_seq: int = 0
+        self.figure_seq: int = 0
 
     def add_page_break(self) -> None:
         self.doc.add_page_break()
 
-    def add_h1(self, text: str, centered: bool = True, page_break_before: bool = False) -> Any:
+    def add_h1(self, text: str, centered: bool = True, page_break_before: bool = False, style_name: str = "Heading 1") -> Any:
         if page_break_before:
             self.add_page_break()
-        p = self.doc.add_paragraph(style="Heading 1")
+        p = self.doc.add_paragraph(style=style_name)
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER if centered else WD_ALIGN_PARAGRAPH.LEFT
         p.paragraph_format.space_before = Pt(10)
         p.paragraph_format.space_after = Pt(8)
@@ -245,6 +268,29 @@ class ReportBuilder:
         r = p.add_run(text)
         set_run_font(r, size_pt=14.0, bold=True, color=RGBColor(0, 0, 0))
         return p
+
+    def add_seq_caption(self, label: str, title_text: str, seq_num: int, italic: bool = False, keep_with_next: bool = False) -> Any:
+        clean_title = re.sub(rf"^{re.escape(label)}\s+[\w\.]+\s*:\s*", "", title_text).strip()
+        p_cap = self.doc.add_paragraph(style="Caption")
+        p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_cap.paragraph_format.space_before = Pt(6 if keep_with_next else 2)
+        p_cap.paragraph_format.space_after = Pt(4 if keep_with_next else 8)
+        p_cap.paragraph_format.keep_with_next = keep_with_next
+
+        r_pre = p_cap.add_run(f"{label} ")
+        set_run_font(r_pre, size_pt=12.0, bold=True, italic=italic, color=RGBColor(0, 0, 0))
+        add_word_field(
+            p_cap,
+            f" SEQ {label} \\* ARABIC ",
+            cached_text=str(seq_num),
+            size_pt=12.0,
+            bold=True,
+            italic=italic,
+            color=RGBColor(0, 0, 0),
+        )
+        r_suf = p_cap.add_run(f": {clean_title}")
+        set_run_font(r_suf, size_pt=12.0, bold=True, italic=italic, color=RGBColor(0, 0, 0))
+        return p_cap
 
     def add_h2(self, text: str) -> Any:
         p = self.doc.add_paragraph(style="Heading 2")
@@ -338,14 +384,8 @@ class ReportBuilder:
         col_widths_in: Optional[List[float]] = None,
         center_cols: Optional[List[int]] = None,
     ) -> Any:
-        self.table_registry.append(caption)
-        p_cap = self.doc.add_paragraph(style="Normal")
-        p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p_cap.paragraph_format.space_before = Pt(8)
-        p_cap.paragraph_format.space_after = Pt(4)
-        p_cap.paragraph_format.keep_with_next = True
-        r_cap = p_cap.add_run(caption)
-        set_run_font(r_cap, size_pt=12.0, bold=True, color=RGBColor(0, 0, 0))
+        self.table_seq += 1
+        self.add_seq_caption("Bảng", caption, self.table_seq, italic=False, keep_with_next=True)
 
         tbl = self.doc.add_table(rows=1 + len(rows), cols=len(headers))
         tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -403,7 +443,7 @@ class ReportBuilder:
         caption: str,
         width_inches: float = 5.8,
     ) -> None:
-        self.figure_registry.append(caption)
+        self.figure_seq += 1
         p_img = self.doc.add_paragraph()
         p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_img.paragraph_format.space_before = Pt(6)
@@ -412,15 +452,10 @@ class ReportBuilder:
         r_img = p_img.add_run()
         r_img.add_picture(str(image_path), width=Inches(width_inches))
 
-        p_cap = self.doc.add_paragraph(style="Normal")
-        p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p_cap.paragraph_format.space_before = Pt(0)
-        p_cap.paragraph_format.space_after = Pt(8)
-        r_cap = p_cap.add_run(caption)
-        set_run_font(r_cap, size_pt=12.0, bold=True, italic=True, color=RGBColor(0, 0, 0))
+        self.add_seq_caption("Hình", caption, self.figure_seq, italic=True, keep_with_next=False)
 
     def add_screenshot_placeholder(self, caption: str, url_hint: str) -> None:
-        self.figure_registry.append(caption)
+        self.figure_seq += 1
         tbl = self.doc.add_table(rows=1, cols=1)
         tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
         cell = tbl.cell(0, 0)
@@ -435,12 +470,7 @@ class ReportBuilder:
         r1 = p.add_run(f"[Chụp ảnh giao diện thực tế tại {url_hint} và dán vào khung này]")
         set_run_font(r1, size_pt=12.0, bold=True, italic=True, color=RGBColor(68, 84, 106))
 
-        p_cap = self.doc.add_paragraph(style="Normal")
-        p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p_cap.paragraph_format.space_before = Pt(4)
-        p_cap.paragraph_format.space_after = Pt(8)
-        r_cap = p_cap.add_run(caption)
-        set_run_font(r_cap, size_pt=12.0, bold=True, italic=True, color=RGBColor(0, 0, 0))
+        self.add_seq_caption("Hình", caption, self.figure_seq, italic=True, keep_with_next=False)
 
 
 # =============================================================================
@@ -660,25 +690,48 @@ def build_report() -> None:
     rb = ReportBuilder(doc)
 
     # -------------------------------------------------------------------------
-    # MỤC LỤC + PLACEHOLDERS FOR DANH MỤC BẢNG & DANH MỤC HÌNH
+    # MỤC LỤC, DANH MỤC BẢNG & DANH MỤC HÌNH (100% TỰ ĐỘNG WORD TOC FIELDS)
     # -------------------------------------------------------------------------
-    rb.add_h1("MỤC LỤC", centered=True, page_break_before=True)
+    rb.add_h1("MỤC LỤC", centered=True, page_break_before=True, style_name="TOC Heading")
     p_toc_note = doc.add_paragraph(style="Normal")
     p_toc_note.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_toc_note.paragraph_format.space_after = Pt(6)
     r_note = p_toc_note.add_run(
-        "(Lưu ý: Trong Microsoft Word, nhấn Ctrl + A sau đó nhấn phím F9 → Update entire table để cập nhật số trang tự động)"
+        "(Danh mục tự động: Mở trong Microsoft Word → chọn Yes khi hỏi Update Fields, hoặc nhấn Ctrl + A → F9 → Update entire table)"
     )
     set_run_font(r_note, size_pt=11.0, italic=True, color=RGBColor(89, 89, 89))
 
     p_toc = doc.add_paragraph()
-    add_toc_field(p_toc)
+    add_word_field(
+        p_toc,
+        ' TOC \\o "1-3" \\h \\z \\u ',
+        cached_text="Mục lục tự động (Nhấn Ctrl + A rồi F9 để cập nhật số trang)",
+        size_pt=12.0,
+        italic=True,
+        color=RGBColor(100, 100, 100),
+    )
 
     rb.add_h1("DANH MỤC BẢNG", centered=True, page_break_before=True)
-    p_lot_anchor = doc.add_paragraph()
+    p_lot = doc.add_paragraph()
+    add_word_field(
+        p_lot,
+        ' TOC \\h \\z \\c "Bảng" ',
+        cached_text="Danh mục Bảng tự động (Nhấn Ctrl + A rồi F9 để cập nhật)",
+        size_pt=12.0,
+        italic=True,
+        color=RGBColor(100, 100, 100),
+    )
 
     rb.add_h1("DANH MỤC HÌNH VẼ, ĐỒ THỊ", centered=True, page_break_before=True)
-    p_lof_anchor = doc.add_paragraph()
+    p_lof = doc.add_paragraph()
+    add_word_field(
+        p_lof,
+        ' TOC \\h \\z \\c "Hình" ',
+        cached_text="Danh mục Hình vẽ, Đồ thị tự động (Nhấn Ctrl + A rồi F9 để cập nhật)",
+        size_pt=12.0,
+        italic=True,
+        color=RGBColor(100, 100, 100),
+    )
 
     # -------------------------------------------------------------------------
     # MỞ ĐẦU
@@ -924,7 +977,7 @@ def build_report() -> None:
     rb.add_h3("3.1.2. Kiểm toán và Làm sạch dữ liệu")
     rb.add_body(
         "Trước khi xây dựng bất kỳ mô hình nào, toàn bộ 3 bộ dữ liệu được chạy kiểm toán định lượng tự động bằng script scripts/audit_all_datasets.py trực tiếp trên dữ liệu gốc và tập đã chia trong data/processed/. "
-        "Các kết quả thực tế được trình bày đầy đủ trong Bảng 3.1 đến Bảng 3.4 dưới đây."
+        "Các kết quả thực tế được trình bày đầy đủ trong Bảng 1 đến Bảng 4 dưới đây."
     )
 
     # Insert the 4 real audit tables parsed from artifacts/DATA_AUDIT_REPORT.md
@@ -1004,14 +1057,14 @@ def build_report() -> None:
         center_cols=[1, 2, 3],
     )
     rb.add_body(
-        "Kết quả ở Bảng 3.5 chứng minh chiến lược KNNImputer (k=5) đạt Validation ROC-AUC cao nhất (0,9429) và F1 cao nhất (0,8834), vượt trội so với điền trung vị toàn cục (0,9295) "
+        "Kết quả ở Bảng 5 chứng minh chiến lược KNNImputer (k=5) đạt Validation ROC-AUC cao nhất (0,9429) và F1 cao nhất (0,8834), vượt trội so với điền trung vị toàn cục (0,9295) "
         "và trung bình theo nhóm giới tính (0,9363) nhờ bảo toàn được cấu trúc tương quan cục bộ giữa các chỉ số tim mạch. Vì vậy, KNNImputer được chọn làm bộ điền khuyết chuẩn cho đường ống huấn luyện Nhánh 1."
     )
 
     rb.add_h3("3.1.3. Kết quả Giảm chiều dữ liệu (PCA, Truncated SVD, LDA)")
     rb.add_body(
         "Sau khi chuẩn hóa StandardScaler chỉ fit trên tập Train, các phép biến đổi PCA, Truncated SVD và LDA được thực thi độc lập trên cả UCI Heart (D = 28 chiều sau One-Hot và tạo đặc trưng) "
-        "lẫn PTB-XL 12-Lead ECG (D = 194 đặc trưng). Bảng 3.6 tổng hợp mức độ nén chiều và sai số tái tạo Frobenius thực tế của hai bộ dữ liệu."
+        "lẫn PTB-XL 12-Lead ECG (D = 194 đặc trưng). Bảng 6 tổng hợp mức độ nén chiều và sai số tái tạo Frobenius thực tế của hai bộ dữ liệu."
     )
 
     uci_svd_last = uci_dim["truncated_svd"]["svd_evaluations"][-1]
@@ -1052,7 +1105,7 @@ def build_report() -> None:
     rb.add_figure_with_caption(ARTIFACTS_DIR / "ptbxl_lda_vs_pca_5class.png", "Hình 3.5: So sánh tách 5 nhóm bệnh tim mạch giữa PCA 2D và Supervised LDA 2D trên PTB-XL", width_inches=5.9)
 
     rb.add_body(
-        "Nhận xét trực quan từ Hình 3.3 và Hình 3.5 cho thấy sự khác biệt rõ rệt về bản chất hình học: phép chiếu không giám sát PCA tối đa hóa phương sai toàn cục "
+        "Nhận xét trực quan từ Hình 3 và Hình 5 cho thấy sự khác biệt rõ rệt về bản chất hình học: phép chiếu không giám sát PCA tối đa hóa phương sai toàn cục "
         "nên các cụm bệnh lý (như NORM, MI, STTC, CD, HYP trên PTB-XL hoặc 5 cấp độ CAD trên UCI) còn chồng lấn khá nhiều trên mặt phẳng (PC1, PC2). "
         "Ngược lại, phép chiếu có giám sát LDA tận dụng thông tin nhãn lớp để co cụm phương sai nội lớp S_W và kéo giãn khoảng cách tâm lớp S_B, "
         "giúp phân tách rõ ràng ranh giới giữa người khỏe và người bệnh trên trục LD1 nhị phân cũng như cô lập tốt các nhóm bệnh lý trên 4 trục biệt thức PTB-XL."
@@ -1066,7 +1119,7 @@ def build_report() -> None:
     rb.add_h3("3.2.1. Kiểm chứng các thuật toán tự cài đặt bằng NumPy (From-Scratch)")
     rb.add_body(
         "Để chứng minh tính đúng đắn về mặt giải tích và số học, bốn mô hình tự cài đặt thuần NumPy trong src/models/scratch_models.py được kiểm chứng trực tiếp trên tập Test độc lập của UCI "
-        "(và mở rộng kiểm chứng hàm SoftmaxRegressionScratch trên 194 đặc trưng ECG của PTB-XL). Kết quả thực nghiệm ở Bảng 3.7 cho thấy hàm mất mát của cả bốn mô hình đều giảm đơn điệu, "
+        "(và mở rộng kiểm chứng hàm SoftmaxRegressionScratch trên 194 đặc trưng ECG của PTB-XL). Kết quả thực nghiệm ở Bảng 7 cho thấy hàm mất mát của cả bốn mô hình đều giảm đơn điệu, "
         "hội tụ ổn định và độ lệch độ chính xác so với scikit-learn nằm hoàn toàn trong ngưỡng cho phép ≤ 0,03 (3%)."
     )
 
@@ -1105,7 +1158,7 @@ def build_report() -> None:
     rb.add_h3("3.2.2. Nhánh 1 — Sàng lọc và Phân độ Bệnh Động Mạch Vành (UCI Binary & 5-Class)")
     rb.add_body(
         "Thực hiện huấn luyện và tìm kiếm siêu tham số bằng Stratified 5-Fold GridSearchCV (ghi log đầy đủ vào MLflow) trên 3 không gian đặc trưng: Raw Scaled, PCA (95%) và LDA, "
-        "cùng mô hình CategoricalNB trên dữ liệu rời rạc hóa. Bảng 3.8 trình bày ma trận benchmark đầy đủ trên tập Test UCI nhị phân."
+        "cùng mô hình CategoricalNB trên dữ liệu rời rạc hóa. Bảng 8 trình bày ma trận benchmark đầy đủ trên tập Test UCI nhị phân."
     )
 
     bin_rows = []
@@ -1184,7 +1237,7 @@ def build_report() -> None:
     )
 
     rb.add_body(
-        "Phân tích Bảng 3.8 và Bảng 3.9 mang lại hai kết luận chuyên môn sắc nét: Thứ nhất, việc hạ ngưỡng quyết định từ 0,50 xuống t* = 0,41 (được chọn hoàn toàn trên tập Validation "
+        "Phân tích Bảng 8 và Bảng 9 mang lại hai kết luận chuyên môn sắc nét: Thứ nhất, việc hạ ngưỡng quyết định từ 0,50 xuống t* = 0,41 (được chọn hoàn toàn trên tập Validation "
         "với Recall đạt 0,9740) đã giúp mô hình SVM_Platt trên tập Test tăng vọt Độ nhạy (Recall) từ 86,84% lên 94,74%, giảm số ca bệnh bị bỏ sót (FN) từ 10 ca xuống chỉ còn 4 ca, "
         "đồng thời nâng Accuracy lên 86,23%, F1 lên 0,8834 và giữ Độ đặc hiệu (Specificity) ở mức hợp lý 75,81% (ROC-AUC = 0,9030; PR-AUC = 0,9066; Brier Score = 0,1239). "
         "Thứ hai, trên bộ dữ liệu lâm sàng cỡ nhỏ-vừa (644 mẫu Train UCI), các mô hình biên lớn và tuyến tính có điều chuẩn như SVM (Platt Scaling) và Logistic Regression "
@@ -1228,7 +1281,7 @@ def build_report() -> None:
         center_cols=[1, 2, 3, 4, 5, 6],
     )
     rb.add_body(
-        "Phân tích sai số trung thực trên Bảng 3.11 cho thấy mô hình LightGBM_Multi (trên PCA 95%) phân biệt tốt Độ 0 (52/62 ca đúng) với Macro OvR ROC-AUC đạt 0,7490 và Micro-F1 đạt 0,5435, "
+        "Phân tích sai số trung thực trên Bảng 11 cho thấy mô hình LightGBM_Multi (trên PCA 95%) phân biệt tốt Độ 0 (52/62 ca đúng) với Macro OvR ROC-AUC đạt 0,7490 và Micro-F1 đạt 0,5435, "
         "nhưng gặp hạn chế ở các mức bệnh trung gian (Độ 1, Độ 2, Độ 3) và đặc biệt là Độ 4 (0/4 ca đúng ở tập Test). Nguyên nhân khách quan là dữ liệu gốc chỉ có vỏn vẹn 28 ca Độ 4 trên toàn bộ 920 mẫu "
         "(chỉ 20 ca Train và 4 ca Test), đồng thời ranh giới lâm sàng giữa hẹp 1 nhánh, 2 nhánh và 3 nhánh trên các chỉ số không xâm lấn chồng lấn nhau rất mạnh. "
         "Do đó, trong thực tế triển khai ở Tab 1, hệ thống khuyến nghị bác sĩ căn cứ trực tiếp vào mô hình sàng lọc nhị phân (Recall = 94,74%) để không bỏ sót bệnh nhân, "
@@ -1256,7 +1309,7 @@ def build_report() -> None:
         center_cols=[1, 2, 3, 4, 5, 6],
     )
     rb.add_body(
-        "Bảng 3.12 minh chứng rõ ràng đánh đổi thuật toán giữa Lazy Learning và Eager Learning khi quy mô tăng lên hàng chục nghìn mẫu: "
+        "Bảng 12 minh chứng rõ ràng đánh đổi thuật toán giữa Lazy Learning và Eager Learning khi quy mô tăng lên hàng chục nghìn mẫu: "
         "k-NN gần như không tốn chi phí huấn luyện (1,16 ms) nhưng thời gian suy luận trên 5.000 mẫu Test vọt lên 142,67 ms — chậm gấp 356 lần so với Logistic Regression (0,40 ms) "
         "và chậm gấp 155 lần so với MLP (0,92 ms), trong khi LightGBM đạt hiệu năng phân lớp cao nhất (ROC-AUC = 0,7906, Accuracy = 73,12%) với độ trễ dự đoán chỉ 15,85 ms."
     )
@@ -1264,7 +1317,7 @@ def build_report() -> None:
     rb.add_h3("3.2.4. Nhánh 2 — Chẩn đoán 5 Bệnh Tim Mạch Đích Danh (PTB-XL 100Hz 12-Lead ECG)")
     rb.add_body(
         "Trên Nhánh 2, 8 họ mô hình phân lớp đa lớp được huấn luyện trên Train Folds 1–8 (1.600 sóng ECG 12 chuyển đạo), chọn cấu hình tốt nhất trên Fold 9 (364 sóng) "
-        "và đánh giá hoàn toàn độc lập trên Fold 10 tách rời bệnh nhân (358 sóng) across 3 không gian: Raw Scaled (194D), PCA 95% (58D) và LDA 4D. Toàn bộ kết quả chi tiết được tổng hợp tại Bảng 3.13."
+        "và đánh giá hoàn toàn độc lập trên Fold 10 tách rời bệnh nhân (358 sóng) across 3 không gian: Raw Scaled (194D), PCA 95% (58D) và LDA 4D. Toàn bộ kết quả chi tiết được tổng hợp tại Bảng 13."
     )
 
     ptb_rows = []
@@ -1313,11 +1366,11 @@ def build_report() -> None:
     )
 
     rb.add_body(
-        "Kết quả ở Bảng 3.13 và Hình 3.7 phản ánh một phát hiện kinh điển rất giá trị về mặt lý thuyết Học máy: trên không gian gốc 194 chiều có độ tương quan cao giữa các chuyển đạo lân cận (như V4–V6 hay II–aVF), "
+        "Kết quả ở Bảng 13 và Hình 7 phản ánh một phát hiện kinh điển rất giá trị về mặt lý thuyết Học máy: trên không gian gốc 194 chiều có độ tương quan cao giữa các chuyển đạo lân cận (như V4–V6 hay II–aVF), "
         "giả định độc lập có điều kiện của GaussianNB bị vi phạm nghiêm trọng khiến Macro-F1 chỉ đạt 0,4320 và k-NN chỉ đạt 0,4954. Tuy nhiên, khi đưa qua phép chiếu trực giao biệt thức Supervised LDA (4D), "
         "GaussianNB tăng vọt +15,66 điểm phần trăm lên Macro-F1 = 0,5886, k-NN tăng lên 0,5587 và SVM RBF tăng từ 0,5767 lên 0,5951. Ở chiều ngược lại, các mô hình Gradient Boosting (LightGBM đạt Macro-F1 = 0,6260, OvR AUC = 0,8650; "
         "XGBoost đạt OvR AUC = 0,8676) tận dụng trọn vẹn 194 đặc trưng miền thời gian và phổ FFT gốc để đạt hiệu năng cao nhất trên HYP (Recall 74,14%), NORM (65,33%) và CD (65,33%). "
-        "Phân tích lỗi lâm sàng trên Bảng 3.14 cũng cho thấy lớp MI có Recall thấp nhất (49,33%, 37/75 ca) và hay nhầm sang STTC (12 ca) hoặc CD (12 ca): điều này hoàn toàn phù hợp với sinh lý bệnh điện tâm đồ, "
+        "Phân tích lỗi lâm sàng trên Bảng 14 cũng cho thấy lớp MI có Recall thấp nhất (49,33%, 37/75 ca) và hay nhầm sang STTC (12 ca) hoặc CD (12 ca): điều này hoàn toàn phù hợp với sinh lý bệnh điện tâm đồ, "
         "bởi biến đổi đoạn ST chênh/sóng T đảo (STTC) và blốc nhánh dẫn truyền (CD) là những biểu hiện hình thái thường đi kèm trực tiếp trong nhồi máu cơ tim cấp và bán cấp, "
         "vốn khó phân biệt triệt để nếu chỉ dùng thống kê tổng hợp toàn đoạn 10 giây mà chưa tách pha sóng P-QRS-T."
     )
@@ -1325,7 +1378,7 @@ def build_report() -> None:
     rb.add_h3("3.2.5. Giải thích Mô hình bằng SHAP (Explainable AI)")
     rb.add_body(
         "Để giải quyết bài toán 'hộp đen' trong y tế, hệ thống tính toán giá trị Shapley trên cả hai nhánh và trích xuất bảng hệ số Logistic Odds Ratio phục vụ đối chiếu y khoa. "
-        "Hình 3.8 và Hình 3.9 minh họa xếp hạng tầm quan trọng toàn cục (Global SHAP Summary) của hai nhánh."
+        "Hình 8 và Hình 9 minh họa xếp hạng tầm quan trọng toàn cục (Global SHAP Summary) của hai nhánh."
     )
     rb.add_figure_with_caption(ARTIFACTS_DIR / "shap_global_summary.png", "Hình 3.8: Biểu đồ SHAP Global Summary đánh giá mức độ đóng góp các yếu tố lâm sàng đối với nguy cơ CAD (UCI Heart)", width_inches=5.5)
     rb.add_figure_with_caption(ARTIFACTS_DIR / "ptbxl_shap_summary.png", "Hình 3.9: Biểu đồ SHAP Global Feature Importance trên 194 đặc trưng ECG 12 chuyển đạo (PTB-XL)", width_inches=5.5)
@@ -1347,9 +1400,9 @@ def build_report() -> None:
         center_cols=[1, 2],
     )
     rb.add_body(
-        "Trên Nhánh 1, cả SHAP toàn cục (Hình 3.8) và Odds Ratio (Bảng 3.15) đều đồng thuận rằng các yếu tố định hướng bệnh động mạch vành mạnh nhất là kiểu đau ngực không triệu chứng/thầm lặng (cp_4.0, OR = 2,2381), "
+        "Trên Nhánh 1, cả SHAP toàn cục (Hình 8) và Odds Ratio (Bảng 15) đều đồng thuận rằng các yếu tố định hướng bệnh động mạch vành mạnh nhất là kiểu đau ngực không triệu chứng/thầm lặng (cp_4.0, OR = 2,2381), "
         "mức độ chênh xuống đoạn ST khi gắng sức (oldpeak, OR = 1,6602), giới tính (sex, OR = 1,6110), đau thắt ngực khi gắng sức (exang) và số mạch vành vôi hóa trên soi huỳnh quang (ca, OR = 1,5147). "
-        "Trên Nhánh 2 (Hình 3.9), các đặc trưng phổ tần số thấp 0,5–5Hz tại các chuyển đạo trước tim V4, V1 (lead_V4_fft_low_05_5hz, lead_V1_fft_low_05_5hz) đại diện cho tái cực đoạn ST-T và sóng T, "
+        "Trên Nhánh 2 (Hình 9), các đặc trưng phổ tần số thấp 0,5–5Hz tại các chuyển đạo trước tim V4, V1 (lead_V4_fft_low_05_5hz, lead_V1_fft_low_05_5hz) đại diện cho tái cực đoạn ST-T và sóng T, "
         "tuổi bệnh nhân (demo_age), cùng biên độ cực đại tại chuyển đạo AVR và V5 đóng góp lớn nhất vào phân biệt 5 nhóm bệnh tim mạch. Với mỗi bệnh nhân đơn lẻ, mô-đun src/clinical_reporting.py "
         "tổng hợp Top 5 giá trị SHAP cục bộ kết hợp tập luật lâm sàng để tự động xuất báo cáo nhận định tiếng Việt chi tiết."
     )
@@ -1551,31 +1604,10 @@ def build_report() -> None:
         center_cols=[1],
     )
 
-    # -------------------------------------------------------------------------
-    # Populate DANH MỤC BẢNG & DANH MỤC HÌNH VẼ right before their anchors
-    # -------------------------------------------------------------------------
-    for cap in rb.table_registry:
-        p_entry = p_lot_anchor.insert_paragraph_before(cap, style="Normal")
-        p_entry.alignment = WD_ALIGN_PARAGRAPH.LEFT
-        p_entry.paragraph_format.line_spacing = 1.25
-        p_entry.paragraph_format.space_after = Pt(3)
-        for r in p_entry.runs:
-            set_run_font(r, size_pt=12.0, color=RGBColor(0, 0, 0))
-    p_lot_anchor._element.getparent().remove(p_lot_anchor._element)
-
-    for cap in rb.figure_registry:
-        p_entry = p_lof_anchor.insert_paragraph_before(cap, style="Normal")
-        p_entry.alignment = WD_ALIGN_PARAGRAPH.LEFT
-        p_entry.paragraph_format.line_spacing = 1.25
-        p_entry.paragraph_format.space_after = Pt(3)
-        for r in p_entry.runs:
-            set_run_font(r, size_pt=12.0, color=RGBColor(0, 0, 0))
-    p_lof_anchor._element.getparent().remove(p_lof_anchor._element)
-
     doc.save(str(OUTPUT_DOCX_PATH))
     print(f"[OK] Saved academic report to {OUTPUT_DOCX_PATH}")
-    print(f"     Total tables registered: {len(rb.table_registry)}")
-    print(f"     Total figures registered: {len(rb.figure_registry)}")
+    print(f"     Total auto-numbered tables (SEQ Bảng): {rb.table_seq}")
+    print(f"     Total auto-numbered figures (SEQ Hình): {rb.figure_seq}")
 
 
 if __name__ == "__main__":
